@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798386235-aa2f and
+(version 1798381702-6e2d). The online page is now at version 1798389484-eb94 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -53,7 +53,7 @@ Changes made after the copy, both here and online:
   in the Discord band
 - the Hypixel H is painted out of the front-page Adventure Awaits picture
   (untouched copy: `images/adventure-awaits-original.jpg`)
-- a "Created for" row under "Hi, I'm Preston", seven names, big ones on top (four, then three) (names stand
+- a "Created for" row under "Hi, I'm Preston", two rows of four, ending with "& more" (names stand
   in for logos)
 - the Downloads section is tighter and marked with a download icon
 - the footer says "© 2026 Guruith"
