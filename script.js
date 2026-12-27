@@ -132,14 +132,27 @@ document.querySelectorAll('.contact-form').forEach(form => form.addEventListener
   event.preventDefault();
   const status = form.querySelector('.form-status');
   const action = form.getAttribute('action');
-  if (!action) { status.textContent = "Sending isn't switched on yet."; return; }
+  if (!action) { form.reset(); popup('Test only', "This is what people will see. Nothing was actually sent yet."); return; }
   status.textContent = 'Sending...';
   try {
     const reply = await fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     if (!reply.ok) throw new Error();
     form.reset();
-    status.textContent = 'Got it, thanks!';
+    status.textContent = '';
+    popup('Congrats!', 'You sent the message.');
   } catch {
     status.textContent = "That didn't send. Please try again.";
   }
 }));
+
+// The pop-up shown after sending
+function popup(title, text) {
+  const box = document.createElement('dialog');
+  box.className = 'sent-popup';
+  box.innerHTML = '<h3></h3><p></p><form method="dialog"><button class="btn">Close</button></form>';
+  box.querySelector('h3').textContent = title;
+  box.querySelector('p').textContent = text;
+  box.addEventListener('close', () => box.remove());
+  document.body.append(box);
+  box.showModal();
+}

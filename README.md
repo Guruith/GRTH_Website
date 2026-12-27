@@ -3,14 +3,14 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381386-3618). Compared with older copies, the online page had:
+(version 1798381438-879e). Compared with older copies, the online page had:
 
 - a new Downloads section on the home page, with a disabled "coming soon" rig button
 - a `styles.css` fix for the logo squashing on phones
 - "Hire me!" on the front-page button
 - a new Discord section on the home page, with its join link
 - a contact form in place of the email address. It is not connected to a service
-  yet, so it does not deliver messages
+  yet, so it does not deliver messages. Until then its pop-up says it is a test
 
 ## Before using a local copy on the PC
 

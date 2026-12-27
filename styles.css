@@ -206,3 +206,9 @@ figcaption { color: var(--sky); margin-top: .7rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero-pictures img:first-child { opacity: 1; }
 }
+
+.sent-popup { border: 0; border-radius: var(--round); background: var(--face); color: #0d4168; padding: 2rem 1.75rem; width: min(24rem, calc(100vw - 3rem)); text-align: center; }
+.sent-popup::backdrop { background: rgb(6 26 48 / .75); }
+.sent-popup h3 { font-family: var(--title); font-size: 2rem; margin: 0 0 .6rem; }
+.sent-popup p { font-size: 1.2rem; margin: 0 0 1.4rem; }
+.sent-popup .btn { background: var(--blue-side); color: #fff; box-shadow: none; }
