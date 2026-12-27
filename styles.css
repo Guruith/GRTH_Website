@@ -20,7 +20,11 @@
 /* Everything is sized in rem, so big screens (1080p and 4K) scale up together */
 html { background: var(--dark); font-size: clamp(16px, calc(2px + .8333vw), 40px); scroll-behavior: smooth; scroll-padding-top: 6rem; }
 *, *::before, *::after { box-sizing: border-box; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, var(--dark) 5%, var(--middle) 52%, var(--light)); }
+/* Background: dark at the top, bright in the middle, darker toward the sides, with a fine grain */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background:
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27/%3E%3C/filter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url%28%23n%29%27%20opacity%3D%27.14%27/%3E%3C/svg%3E"),
+  linear-gradient(var(--dark) 0%, #061a3000 38%),
+  radial-gradient(75% 85% at 50% 58%, #2b82bd 0%, var(--middle) 45%, var(--dark) 100%); }
 body { margin: 0; background: transparent; color: var(--face); font: 500 1.125rem/1.6 var(--body); overflow-x: clip; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -52,6 +56,10 @@ h3 { font-size: 1.75rem; }
 }
 .nav.solid { background: #061a30d9; backdrop-filter: blur(14px); }
 .nav nav a { white-space: nowrap; }
+.nav nav .nav-social { display: flex; flex-shrink: 0; opacity: .8; }
+.nav nav .nav-social:hover, .nav nav .nav-social:focus-visible { opacity: 1; }
+.nav-social img { width: 1.35rem; height: 1.35rem; }
+.nav nav .nav-social + .nav-social { margin-left: -.8rem; }
 .nav-logo { flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
 .nav-logo img { height: 4.5rem; width: auto; object-fit: contain; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
 @media (hover: hover) { .nav-logo:hover img { transform: rotate(-3deg) scale(1.05); } } /* mouse only: a tap on a phone should not wiggle it */
@@ -83,8 +91,11 @@ h3 { font-size: 1.75rem; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.2rem; margin-top: .4rem; }
 
 /* Work grid */
-.work { padding-block: 4.5rem 2rem; }
-.work-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 2rem; }
+.work { padding-block: 2.5rem 2rem; scroll-margin-top: -1rem; }
+/* The Work heading and its tabs stay under the top bar while you scroll the work, then let go */
+.work-head { position: sticky; top: var(--nav-h, 5.9rem); z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; padding-block: .6rem; margin-bottom: .9rem; }
+.work-head h2 { font-size: 2.6rem; }
+.work-head.stuck::before, .filters.stuck::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; background: #061a30f7; }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
 .filters button { border: 0; border-radius: .8rem; background: none; color: var(--face); font: 600 1.05rem/1.3 var(--body); padding: .65rem 1rem; cursor: pointer; transition: background .15s; }
 .filters button:hover { background: #ffffff1f; }
@@ -93,11 +104,12 @@ h3 { font-size: 1.75rem; }
 .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.2rem 1.6rem; }
 .grid > .card { width: calc((100% - 3.2rem) / 3 - .1px); }
 .grid.few > .card { width: calc((100% - 1.6rem) / 2 - .1px); }
-.grid > .card.big { width: 100%; }
+.grid > .card.big { --feature: min(75%, max(28rem, (100svh - 20rem) * 1.7778)); width: var(--feature); margin-inline: calc((100% - var(--feature)) / 2); }
+@media (max-width: 900px) { .grid > .card.big { --feature: 100%; } }
 .card { text-decoration: none; min-width: 0; display: flex; flex-direction: column; }
-.card.big { grid-column: 1 / -1; margin-bottom: 1.5rem; }
-.card.big .card-name { font-size: 2.8rem; }
-.card.big .card-text { font-size: 1.3rem; max-width: 50ch; }
+.card.big { margin-bottom: 1rem; }
+.card.big .card-name { font-size: 2.2rem; }
+.card.big .card-text { font-size: 1.15rem; max-width: 60ch; }
 .card-picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; border-radius: var(--round); transition: transform .2s, box-shadow .2s; }
 .card-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: scale .3s; }
 .card:hover .card-picture img, .card:focus-visible .card-picture img { scale: 1.08; }
@@ -115,6 +127,9 @@ h3 { font-size: 1.75rem; }
 /* About */
 .portrait { position: relative; border-radius: var(--round); box-shadow: -2px 2px 0 var(--blue), -5px 5px 0 var(--blue), -8px 8px 0 var(--blue), -11px 11px 0 var(--blue-side), -14px 14px 0 var(--blue-side); rotate: 2deg; }
 .portrait img { width: 100%; aspect-ratio: 8 / 9; object-fit: cover; border-radius: inherit; }
+/* The photo sways gently back and forth */
+.portrait { animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -3deg; translate: -.35rem 0; } to { rotate: 3deg; translate: .35rem 0; } }
 .about-teaser { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 34rem); justify-content: center; align-items: center; gap: 3rem 5rem; padding-block: 5rem 7rem; }
 .about-teaser p { font-size: 1.4rem; line-height: 1.45; margin: 1.2rem 0 2rem; }
 .about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); align-items: center; gap: 3rem 6rem; padding-block: 3.5rem 6rem; }
@@ -160,12 +175,21 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 .viewer-next { right: 1.2rem; top: calc(50% - 1.7rem); }
 .viewer button[hidden] { display: none; }
 
-/* Discord invite: a pale block so it stands out from the blue */
-.discord { margin-block: 3rem 5rem; padding: 3rem 1.5rem; border-radius: var(--round); background: var(--face); color: #0d4168; display: grid; justify-items: center; gap: 1.2rem; text-align: center; rotate: -1deg; box-shadow: -3px 3px 0 var(--blue), -6px 6px 0 var(--blue), -9px 9px 0 var(--blue), -12px 12px 0 var(--blue-side), -15px 15px 0 var(--blue-side); }
-.discord p { max-width: 34rem; font-size: 1.25rem; line-height: 1.45; }
+/* Downloads sits in the middle */
+.centered { text-align: center; }
+#downloads { display: grid; justify-items: center; gap: 1.2rem; padding-block: 3rem; }
+
+/* Discord: a full-width banner in Discord's own blue */
+.discord { margin-block: 3rem 5rem; padding: 3.5rem 1.25rem 4rem; background: #5865f2; color: #fff; display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
+.discord-mark { width: clamp(7rem, 14vw, 10rem); height: auto; }
+.discord h2 { font-size: clamp(2.8rem, 6vw, 4.6rem); max-width: 16ch; }
+.discord p { max-width: 40rem; font-size: 1.35rem; line-height: 1.45; }
 .discord-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; list-style: none; margin: 0; padding: 0; }
-.discord-tags li { background: var(--blue-side); color: #fff; border-radius: .8rem; padding: .45rem .9rem; font-weight: 700; }
-.discord .btn { background: var(--blue-side); color: #fff; box-shadow: none; transform: none; opacity: .65; cursor: default; }
+.discord-tags li { background: #ffffff2e; border-radius: .8rem; padding: .5rem 1rem; font-weight: 700; }
+.discord #discord-count { font-size: 1.8rem; }
+.discord .btn { background: #fff; color: #404eed; font-size: 1.6rem; padding: 1.1rem 2.8rem; box-shadow: -6px 6px 0 #343db0; }
+.discord .btn:hover { box-shadow: -3px 3px 0 #343db0; transform: translate(-3px, 3px); }
+.discord .btn:active { box-shadow: none; transform: translate(-6px, 6px); }
 
 /* Contact me */
 .contact { background: linear-gradient(#0c3a62, var(--dark)); border-radius: 3rem 3rem 0 0; padding-block: 5rem; text-align: center; }
@@ -187,7 +211,6 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 /* Tablets */
 @media (max-width: 900px) {
   .grid > .card { width: calc((100% - 1.6rem) / 2 - .1px); }
-  .grid > .card.big { width: 100%; }
   .about-teaser { gap: 3rem; }
   .about-intro { gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); }
 }
@@ -196,18 +219,26 @@ figcaption { color: var(--sky); margin-top: .7rem; }
   .nav-logo img { height: 2.2rem; }
   .nav { padding-inline: .75rem; gap: .5rem; }
   .nav nav { gap: .65rem; }
-  .btn-small { padding: .45rem .6rem; font-size: .9rem; }
+  .btn-small { padding: .45rem .6rem; font-size: .9rem; white-space: nowrap; }
+  .nav-social img { width: 1.15rem; height: 1.15rem; }
+  .nav nav .nav-social + .nav-social { margin-left: -.15rem; }
   .nav nav a:not(.btn) { font-size: .9rem; }
   .home .nav:not(.past-hero) { justify-content: flex-end; }
   .grid, .grid.few, .skills, .gallery, .about-teaser, .about-intro { grid-template-columns: minmax(0, 1fr); }
   .grid > .card, .grid.few > .card { width: 100%; }
   .portrait { width: min(17rem, 80%); margin-inline: auto; }
+  .work-head { display: contents; }
+  .work-head h2 { margin-bottom: .6rem; }
+  .filters { position: sticky; top: var(--nav-h, 3.6rem); z-index: 10; flex-wrap: nowrap; overflow-x: auto; padding-block: .5rem; margin-bottom: 1rem; scrollbar-width: none; }
+  .filters button { flex-shrink: 0; position: relative; }
+  .filters.stuck { background: #061a30f7; margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  .filters.stuck::before { display: none; }
   .about-intro .portrait { order: -1; }
   .pictures { gap: 1rem; }
   .contact { border-radius: 2rem 2rem 0 0; }
   .viewer-prev, .viewer-next { top: auto; bottom: 1.2rem; }
 }
-/* Small phones: tighten the top bar so "Hire me" stays on screen. Very narrow screens wrap it to a second line. */
+/* Small phones: tighten the top bar so the button and icons stay on screen. Very narrow screens wrap it to a second line. */
 @media (max-width: 420px) {
   .nav { flex-wrap: wrap; padding-inline: .6rem; gap: .4rem; }
   .nav-logo img { height: 1.75rem; }
@@ -231,15 +262,21 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 .socials a { font-weight: 700; text-underline-offset: .25em; }
 
 /* Arrows on the front picture: faint until you point at them */
-.hero-arrow { position: absolute; z-index: 2; top: 40%; width: 3rem; height: 4.5rem; border: 0; border-radius: .9rem; background: #061a3066; color: #fff; font: 400 2.75rem/1 var(--body); cursor: pointer; opacity: .3; transition: opacity .2s, background .2s; -webkit-tap-highlight-color: transparent; }
+.hero-arrow { position: absolute; z-index: 2; top: 48%; width: 3rem; height: 4.5rem; border: 0; border-radius: .9rem; background: #061a3066; color: #fff; font: 400 2.75rem/1 var(--body); cursor: pointer; opacity: .3; transition: opacity .2s, background .2s; -webkit-tap-highlight-color: transparent; }
 .hero-arrow:hover, .hero-arrow:focus-visible, .hero-arrow:active { opacity: 1; background: #061a30cc; }
-.hero-prev { left: .75rem; }
-.hero-next { right: .75rem; }
+.hero-prev { left: clamp(1.25rem, 7vw, 9rem); }
+.hero-next { right: clamp(1.25rem, 7vw, 9rem); }
+@media (max-width: 640px) { .hero-arrow { top: 38%; } }
 .hero-pictures.manual img { animation: none; opacity: 0; transition: opacity .5s; }
 .hero-pictures.manual img.on { opacity: 1; }
 
-/* Video cards say so on the picture */
-.tag { position: absolute; left: .7rem; top: .7rem; z-index: 1; border-radius: .6rem; padding: .35rem .7rem; background: #061a30e6; color: #fff; font: 700 .95rem/1.3 var(--body); }
+/* Labels say what each project is */
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.card-picture .tags { position: absolute; left: .6rem; right: .6rem; top: .6rem; z-index: 1; justify-content: flex-start; }
+.project-text .tags { margin-bottom: .8rem; }
+.tag { border-radius: .6rem; padding: .3rem .65rem; background: #061a30e6; color: #fff; font: 700 .9rem/1.3 var(--body); }
+.tag.wip { background: #ffc857; color: #061a30; }
+.group { margin: 3.5rem 0 1.6rem; }
 .stage { gap: 1.6rem; }
-.still { position: relative; display: block; width: min(100%, 66rem); }
+.still { display: block; width: min(100%, 66rem); }
 .still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }

@@ -3,12 +3,27 @@ const PROJECTS = window.PROJECTS || [];
 const $ = selector => document.querySelector(selector);
 const safe = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// Video pictures come straight from YouTube. If one can't load, the project's own cover shows instead.
+const thumb = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+const picture = (p, lazy) => p.youtube
+  ? `<img src="${thumb(safe(p.youtube), 'maxresdefault')}" data-yt="${safe(p.youtube)}" data-cover="${safe(p.cover)}" alt=""${lazy ? ' loading="lazy"' : ''}>`
+  : `<img src="${safe(p.cover)}" alt=""${lazy ? ' loading="lazy"' : ''}${p.focus ? ` style="object-position:${safe(p.focus)}"` : ''}>`;
+const fallBack = img => {
+  if (img.dataset.size === 'hq') { img.src = img.dataset.cover; delete img.dataset.yt; }
+  else { img.dataset.size = 'hq'; img.src = thumb(img.dataset.yt, 'hqdefault'); }
+};
+document.addEventListener('error', e => { if (e.target.dataset && e.target.dataset.yt) fallBack(e.target); }, true);
+// YouTube answers a missing big thumbnail with a tiny grey one
+document.addEventListener('load', e => { const i = e.target; if (i.dataset && i.dataset.yt && i.naturalWidth <= 120) fallBack(i); }, true);
+const chips = p => [p.youtube && 'Video', p.label, p.wip && 'Work in progress'].filter(Boolean)
+  .map(t => `<span class="tag${t === 'Work in progress' ? ' wip' : ''}">${safe(t)}</span>`).join('');
+
 const card = (p, big = false) => `
   <a class="card${big ? ' big' : ''}" href="project.html#${safe(p.slug)}">
     <div class="card-picture">
-      <img src="${safe(p.cover)}" alt="" loading="lazy"${p.focus ? ` style="object-position:${safe(p.focus)}"` : ''}>
+      ${picture(p, true)}
       ${p.video ? '<span class="play"></span>' : ''}
-      ${p.youtube ? '<span class="tag">Video</span>' : ''}
+      <span class="tags">${chips(p)}</span>
     </div>
     <div class="card-name">${safe(p.title)}</div>
     <p class="card-text">${safe(p.text)}</p>
@@ -38,10 +53,29 @@ if ($('#filters')) {
   $('#filters').innerHTML = types.map(t => `<button type="button" data-type="${safe(t)}">${safe(plural[t] || t)}</button>`).join('');
   $('#filters').addEventListener('click', e => {
     const button = e.target.closest('button');
-    if (button) { type = button.dataset.type; draw(); }
+    if (!button) return;
+    const stuck = document.querySelector('#work .stuck');
+    type = button.dataset.type; draw();
+    if (stuck) $('#work').scrollIntoView({ behavior: 'instant' }); // start the new list from its top
   });
   $('#show-all').addEventListener('click', () => { everything = true; draw(); });
   draw();
+}
+
+/* ---------- Home page: the Work tabs follow under the top bar ---------- */
+if ($('#work')) {
+  const head = $('.work-head'), tabs = $('#filters'), nav = $('.nav');
+  const follow = () => {
+    document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight - 1}px`);
+    const pinned = getComputedStyle(head).display === 'contents' ? tabs : head; // phones pin only the tabs
+    const top = pinned.getBoundingClientRect().top;
+    const stuck = $('#work').getBoundingClientRect().top < nav.offsetHeight && top <= nav.offsetHeight && top > 0;
+    head.classList.toggle('stuck', stuck && pinned === head);
+    tabs.classList.toggle('stuck', stuck && pinned === tabs);
+  };
+  addEventListener('scroll', follow, { passive: true });
+  addEventListener('resize', follow);
+  follow();
 }
 
 /* ---------- Home page: the big logo ---------- */
@@ -90,6 +124,16 @@ if ($('#project')) {
       : `<video src="${safe(p.video)}" poster="${safe(p.cover)}" controls playsinline preload="metadata"></video>`;
   };
 
+  // Some places (like the claude.ai preview) don't allow the YouTube player. Then the picture shows, linked to YouTube.
+  let blocked = false, current;
+  const still = p => {
+    const frame = $('#stage iframe');
+    if (frame) frame.outerHTML = `<a class="still" href="https://www.youtube.com/watch?v=${safe(p.youtube)}" target="_blank" rel="noopener" aria-label="Watch ${safe(p.title)} on YouTube">${picture(p)}</a>`;
+  };
+  document.addEventListener('securitypolicyviolation', e => {
+    if (/frame|child/.test(e.effectiveDirective) && String(e.blockedURI).includes('youtube')) { blocked = true; if (current) still(current); }
+  });
+
   const open = () => {
     const slug = location.hash.slice(1);
     if (slug === 'contact' || slug === 'top') return; // links inside the page, not projects
@@ -100,8 +144,11 @@ if ($('#project')) {
     document.title = `${p.title}, Guruith`;
     const watch = p.youtube ? `https://www.youtube.com/watch?v=${safe(p.youtube)}` : '';
     $('#stage').innerHTML = watch
-      ? `<a class="still" href="${watch}" target="_blank" rel="noopener"><img src="${safe(p.cover)}" alt="${safe(p.title)}"><span class="tag">Video</span></a><a class="btn" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a>`
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${safe(p.youtube)}" title="${safe(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe><a class="btn" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a>`
       : p.video ? player(p) : shot(p.cover, p.title);
+    current = p;
+    if (blocked && watch) still(p);
+    $('#chips').innerHTML = chips(p);
     $('#title').textContent = p.title;
     $('#text').textContent = p.text;
     $('#story').innerHTML = (p.story || []).map(part => part.images

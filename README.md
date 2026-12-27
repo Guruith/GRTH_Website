@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798383310-85ee and
+(version 1798381702-6e2d). The online page is now at version 1798384015-5320 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -26,7 +26,24 @@ Changes made after the copy, both here and online:
 - 15 videos lead the home page, each with a "Watch on YouTube" page (list in
   `projects.js`). Their covers are title tiles in `images/video-*.svg`; real
   thumbnails can replace them by changing `cover` in `projects.js`
-- "Hire me" now fits on small phones (checked at 360px wide)
+- the top bar fits on small phones (checked at 360px wide; two rows once the logo shows)
+- the normal blue logos and a photo on the home and About pages
+- page order: front picture, "Hi, I'm Preston!", Work, Downloads, Discord, Contact
+- top bar: Home, About me, Downloads, "Contact Me", YouTube and Twitter icons
+- the Work heading and tabs stay under the top bar while you scroll the work
+- smaller first project, so picture, title and text fit on a desktop screen
+- cards say what each project is (`label`), and `wip: true` adds "Work in progress"
+- video pictures point at YouTube's thumbnails; if they can't load, the title
+  tile shows. The project page has a YouTube player and a "Watch on YouTube"
+  button. Where the player is blocked, the picture shows instead
+- the Battlefield project has the Wynncraft mob update video
+- a Programs section on the Downloads page ("Coming soon"; add to `PROGRAMS` in
+  `downloads.js`)
+- a full-width Discord banner with the logo. `logo/discord.svg`, `youtube.svg`
+  and `x.svg` come from the simple-icons library, not the brands' own downloads
+- the footer says "© 2026 Guruith"
+- the background is brighter in the middle with a fine grain, the photo sways,
+  and Downloads is centered
 
 ## Before using a local copy on the PC
 

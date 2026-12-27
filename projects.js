@@ -10,6 +10,8 @@
   type      Animation, Scene, Character, Model... A new type makes a new filter.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
+  label     what it is, shown on the card: "Music video", "Wallpaper render", "Program"...
+  wip       optional, true shows "Work in progress"
   youtube   optional, a YouTube video id. The card gets a "Video" tag and its page a
             "Watch on YouTube" button. (YouTube can't play inside the online page.)
   video     optional, a file ("videos/reel.mp4") or a YouTube link.
@@ -23,6 +25,7 @@ window.PROJECTS = [
     slug: "adventure-awaits",
     title: "Adventure Awaits",
     type: "Animation",
+    label: "3D animation",
     cover: "images/video-adventure-awaits.svg",
     youtube: "2Gos__QDyss",
     text: "Co-directed and co-wrote this Hypixel SkyBlock short, plus rigging and layout."
@@ -31,6 +34,7 @@ window.PROJECTS = [
     slug: "dragonhearted",
     title: "Dragonhearted",
     type: "Animation",
+    label: "Music video",
     cover: "images/video-dragonhearted.svg",
     youtube: "07rtl-zcQhg",
     text: "CaptainSparklez music video. Animation, extra rigging, modeling and dynamics."
@@ -39,14 +43,32 @@ window.PROJECTS = [
     slug: "mine-all-day",
     title: "Mine All Day",
     type: "Animation",
+    label: "Music video",
     cover: "images/video-mine-all-day.svg",
     youtube: "UAlIq7BKNxg",
     text: "PewDiePie music video. Additional animation."
   },
   {
+    slug: "battlefield",
+    title: "Battlefield",
+    type: "Animation",
+    label: "Trailer",
+    cover: "images/battlefield-1.jpg",
+    youtube: "v-Q3WzfFzk4",
+    text: "Three heroes, one llama and far too many zombies. From the Wynncraft Mob Update trailer.",
+    gallery: [
+      ["images/battlefield-1.jpg", "Ready for them"],
+      ["images/battlefield-2.jpg", "One hero, one very large crowd"],
+      ["images/battlefield-3.jpg", "A quiet moment before it goes wrong"],
+      ["images/battlefield-4.jpg", "Night falls on the horde"],
+      ["images/battlefield-5.jpg", "Direct hit"]
+    ]
+  },
+  {
     slug: "minecraft-live-2022",
     title: "Minecraft Live 2022",
     type: "Animation",
+    label: "Trailer",
     cover: "images/video-minecraft-live-2022.svg",
     youtube: "jMe3tdyjouM",
     text: "The announcement trailer for Minecraft Live 2022."
@@ -55,6 +77,7 @@ window.PROJECTS = [
     slug: "artistic-hallowing",
     title: "Artistic Hallowing",
     type: "Animation",
+    label: "Music video",
     cover: "images/video-artistic-hallowing.svg",
     youtube: "uTlDIyH_-5w",
     text: "A Bendy animated music video from Cubical."
@@ -63,6 +86,7 @@ window.PROJECTS = [
     slug: "build-battle-2",
     title: "Build Battle 2",
     type: "Animation",
+    label: "3D animation",
     cover: "images/video-build-battle-2.svg",
     youtube: "Cd7LJ8FQfuw",
     text: "An Alex and Steve Life animation from Blue Monkey."
@@ -71,6 +95,7 @@ window.PROJECTS = [
     slug: "everything-challenge",
     title: "The Everything Challenge",
     type: "Animation",
+    label: "Intro animation",
     cover: "images/video-everything-challenge.svg",
     youtube: "Yv57r0DWWcY",
     text: "Series animation for Joey Graceffa Games. Animation by Guruith."
@@ -79,6 +104,7 @@ window.PROJECTS = [
     slug: "adorable-toast",
     title: "Adorable Toast",
     type: "Animation",
+    label: "3D animation",
     cover: "images/video-adorable-toast.svg",
     youtube: "b2tEpTc6C9I",
     text: "A short animation from Blue Monkey."
@@ -87,6 +113,7 @@ window.PROJECTS = [
     slug: "far-lands",
     title: "Far Lands, Episode 4",
     type: "Animation",
+    label: "Intro animation",
     cover: "images/video-far-lands.svg",
     youtube: "ai-8CJwVyac",
     text: "YouTuber intro work for the Far Lands series."
@@ -95,6 +122,7 @@ window.PROJECTS = [
     slug: "advent-calendar",
     title: "The Grinch, Advent Day 6",
     type: "Animation",
+    label: "Intro animation",
     cover: "images/video-advent-calendar.svg",
     youtube: "wsaJdl-M_ME",
     text: "YouTuber intro work for an advent calendar series."
@@ -103,6 +131,7 @@ window.PROJECTS = [
     slug: "scarecrow",
     title: "The Scarecrow",
     type: "Animation",
+    label: "3D animation",
     cover: "images/video-scarecrow.svg",
     youtube: "af8O7-rw2Z0",
     text: "A short animation from Blue Monkey."
@@ -111,22 +140,16 @@ window.PROJECTS = [
     slug: "wynncraft-trailer",
     title: "Wynncraft Trailer",
     type: "Animation",
+    label: "Trailer",
     cover: "images/video-wynncraft-trailer.svg",
     youtube: "XhqASGo2MOE",
     text: "The official trailer for the Wynncraft server."
   },
   {
-    slug: "wynncraft-mob-update",
-    title: "Wynncraft Mob Update",
-    type: "Animation",
-    cover: "images/video-wynncraft-mob-update.svg",
-    youtube: "v-Q3WzfFzk4",
-    text: "Animated trailer for the 1.12 Mob Update."
-  },
-  {
     slug: "chilly",
     title: "Chilly",
     type: "Animation",
+    label: "Short film",
     cover: "images/video-chilly.svg",
     youtube: "Ew4YpKCXeYE",
     text: "My own short: a lost traveler meets an icy cold friend."
@@ -135,27 +158,16 @@ window.PROJECTS = [
     slug: "tactical-skeleton",
     title: "Tactical Skeleton",
     type: "Animation",
+    label: "Short film",
     cover: "images/video-tactical-skeleton.svg",
     youtube: "3w7tqRJQyuU",
     text: "My own short: Skelly tries some new tactics."
   },
   {
-    slug: "battlefield",
-    title: "Battlefield",
-    type: "Animation",
-    cover: "images/battlefield-1.jpg",
-    text: "Three heroes, one llama and far too many zombies. These are shots from the animation.",
-    gallery: [
-      ["images/battlefield-2.jpg", "One hero, one very large crowd"],
-      ["images/battlefield-3.jpg", "A quiet moment before it goes wrong"],
-      ["images/battlefield-4.jpg", "Night falls on the horde"],
-      ["images/battlefield-5.jpg", "Direct hit"]
-    ]
-  },
-  {
     slug: "charge",
     title: "Charge",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/charge.jpg",
     text: "A whole wolf pack, mid-charge, coming straight for the camera.",
     gallery: [["images/wolf-model.jpg", "A wolf in its simplest form"]]
@@ -164,6 +176,7 @@ window.PROJECTS = [
     slug: "archer",
     title: "The Archer",
     type: "Character",
+    label: "Character render",
     cover: "images/archer.jpg",
     focus: "50% 15%",
     text: "Goggles up, bow drawn, eyes on the bullseye."
@@ -172,6 +185,8 @@ window.PROJECTS = [
     slug: "iron-golem",
     title: "Clockwork Golem",
     type: "Model",
+    label: "3D model",
+    wip: true,
     cover: "images/golem-front.jpg",
     focus: "50% 0",
     text: "An iron golem rebuilt as a machine, with gears in its joints and a glass case for a head.",
@@ -187,6 +202,7 @@ window.PROJECTS = [
     slug: "egg-thief",
     title: "The Egg Thief",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/egg-thief.jpg",
     text: "It was only one egg. The chickens disagree."
   },
@@ -194,6 +210,7 @@ window.PROJECTS = [
     slug: "relic",
     title: "Relic",
     type: "Model",
+    label: "3D model",
     cover: "images/relic.jpg",
     text: "A small hooded creature with a big stare, modeled in Maya and left on a stack of old library books.",
     gallery: [["images/relic-model.jpg", "Up close with the model"]]
@@ -202,6 +219,7 @@ window.PROJECTS = [
     slug: "spider",
     title: "Spider King",
     type: "Character",
+    label: "Character render",
     cover: "images/spider.jpg",
     text: "Half man, half spider, all trouble."
   },
@@ -209,6 +227,7 @@ window.PROJECTS = [
     slug: "night-fortress",
     title: "Night Fortress",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/night-fortress.jpg",
     text: "A fortress after dark, lit from the inside."
   },
@@ -216,6 +235,7 @@ window.PROJECTS = [
     slug: "warrior",
     title: "The Warrior",
     type: "Character",
+    label: "Character render",
     cover: "images/warrior.jpg",
     focus: "50% 10%",
     text: "Cape on, weapon over the shoulder. You can also find him leading the charge in Battlefield."
@@ -224,6 +244,7 @@ window.PROJECTS = [
     slug: "red",
     title: "Red",
     type: "Character",
+    label: "Character render",
     cover: "images/red.jpg",
     focus: "50% 10%",
     text: "Hood up, fists up. Red isn't here to talk."
@@ -232,6 +253,7 @@ window.PROJECTS = [
     slug: "sheep",
     title: "Two Blue Sheep",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/sheep.jpg",
     text: "One is grazing. The other has just remembered something."
   },
@@ -239,6 +261,7 @@ window.PROJECTS = [
     slug: "gentleman",
     title: "The Gentleman",
     type: "Character",
+    label: "Character render",
     cover: "images/gentleman.jpg",
     focus: "50% 8%",
     text: "Top hat, monocle and a moustache that took longer than the hat."
@@ -247,6 +270,7 @@ window.PROJECTS = [
     slug: "mountain-cabin",
     title: "Mountain Cabin",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/mountain-cabin.jpg",
     text: "A small cabin with a very big view."
   },
@@ -254,6 +278,7 @@ window.PROJECTS = [
     slug: "pianist",
     title: "Late-Night Piano",
     type: "Character",
+    label: "Character render",
     cover: "images/pianist.jpg",
     focus: "50% 25%",
     text: "One piano, one bare bulb, no audience."
@@ -262,6 +287,7 @@ window.PROJECTS = [
     slug: "llama",
     title: "Pack Llama",
     type: "Character",
+    label: "Character render",
     cover: "images/llama.jpg",
     focus: "50% 25%",
     text: "Ready to travel, and judging you for how much you packed."
@@ -270,6 +296,7 @@ window.PROJECTS = [
     slug: "props",
     title: "Props",
     type: "Model",
+    label: "3D model",
     cover: "images/barrels.jpg",
     text: "Lanterns, barrels and scaffolding: the small things that make a blocky world feel lived in.",
     gallery: [
@@ -282,6 +309,7 @@ window.PROJECTS = [
     slug: "zombie",
     title: "Zombie",
     type: "Character",
+    label: "Character render",
     cover: "images/zombie.jpg",
     focus: "50% 8%",
     text: "Slouched, green and in no particular hurry."
@@ -290,6 +318,7 @@ window.PROJECTS = [
     slug: "forest-walk",
     title: "Forest Walk",
     type: "Scene",
+    label: "Wallpaper render",
     cover: "images/forest-walk.jpg",
     text: "A grass block for a hat, and somewhere to be."
   },
@@ -297,6 +326,7 @@ window.PROJECTS = [
     slug: "villager",
     title: "The Villager",
     type: "Character",
+    label: "Character render",
     cover: "images/villager.jpg",
     focus: "50% 12%",
     text: "Long robe, longer day."
