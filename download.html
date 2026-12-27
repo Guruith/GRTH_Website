@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download, Guruith</title>
+  <link rel="icon" href="logo/guruith-g.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<header class="nav">
+  <a class="nav-logo" href="index.html" aria-label="Guruith home"><img src="logo/guruith-logo.png" alt="Guruith"></a>
+  <nav>
+    <a href="index.html#work">Work</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="about.html">About me</a>
+    <a class="btn btn-small" href="#contact">Hire me</a>
+  </nav>
+</header>
+
+<!-- Filled in from downloads.js, picked by the name after # in the address -->
+<main class="wrap project" id="download">
+  <div class="project-text">
+    <h1 id="dl-title"></h1>
+    <p class="lead" id="dl-text"></p>
+    <p id="dl-button"></p>
+    <p><a href="downloads.html">All downloads</a></p>
+  </div>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact me</h2>
+    <p>What do you need? A project, hiring me, a question, just saying hi: it all goes here.</p>
+    <!-- To switch sending on: put the form service's address in action="" -->
+    <form class="contact-form" action="" method="post">
+      <label>Your name, online name or brand<input type="text" name="name" autocomplete="name" required></label>
+      <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Your message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send it</button>
+      <p class="form-status" role="status"></p>
+    </form>
+    <p class="socials">Find me on <a href="https://www.youtube.com/guruith" target="_blank" rel="noopener">YouTube</a> <a href="https://x.com/guruith" target="_blank" rel="noopener">Twitter</a></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="index.html" aria-label="Guruith home"><img src="logo/guruith-g.png" alt="Guruith"></a>
+  <p>© Guruith. All artwork by Preston M.B. Smith.</p>
+</footer>
+
+<script src="downloads.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

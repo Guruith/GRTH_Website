@@ -3,9 +3,10 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381666-4459). Compared with older copies, the online page had:
+(version 1798381702-6e2d). Compared with older copies, the online page had:
 
-- a new Downloads section on the home page, with a disabled "coming soon" rig button
+- a Downloads page (`downloads.html`) where each item has its own page
+  (`download.html`, listed in `downloads.js`)
 - a `styles.css` fix for the logo squashing on phones
 - "Hire me!" on the front-page button
 - a new Discord section on the home page, with its join link
@@ -21,7 +22,7 @@ The PC folder may hold changes that never reached the online page.
 1. Clone this repo into a new folder next to the existing site folder:
    `git clone https://github.com/Guruith/GRTH_Website.git`
 2. Compare the two folders file by file.
-3. Bring the PC-only changes into the cloned folder, keeping the Downloads section.
+3. Bring the PC-only changes into the cloned folder, keeping the Downloads pages.
 4. Commit and push, then work from the cloned folder.
 
 ## Rule for the rig download
