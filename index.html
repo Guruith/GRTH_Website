@@ -79,9 +79,15 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Contact me</h2>
-    <p>Got a character, a scene or a whole animation in mind? Tell me what you're making and when you need it.</p>
-    <a class="email" href="mailto:guruith@gmail.com">guruith@gmail.com</a>
-    <button class="btn copy-email" type="button">Copy email address</button>
+    <p>What do you need? A project, hiring me, a question, just saying hi: it all goes here.</p>
+    <!-- To switch sending on: put the form service's address in action="" -->
+    <form class="contact-form" action="" method="post">
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Your message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send it</button>
+      <p class="form-status" role="status"></p>
+    </form>
   </div>
 </section>
 

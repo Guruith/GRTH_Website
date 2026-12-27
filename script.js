@@ -126,3 +126,20 @@ document.querySelectorAll('.copy-email').forEach(button => button.addEventListen
   }
   setTimeout(() => { button.textContent = 'Copy email address'; }, 2200);
 }));
+
+// Contact form: sends to the address in the form's action, and says so if there isn't one yet
+document.querySelectorAll('.contact-form').forEach(form => form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = form.querySelector('.form-status');
+  const action = form.getAttribute('action');
+  if (!action) { status.textContent = "Sending isn't switched on yet."; return; }
+  status.textContent = 'Sending...';
+  try {
+    const reply = await fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    if (!reply.ok) throw new Error();
+    form.reset();
+    status.textContent = 'Got it, thanks!';
+  } catch {
+    status.textContent = "That didn't send. Please try again.";
+  }
+}));
