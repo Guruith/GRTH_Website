@@ -1,0 +1,25 @@
+# Guruith portfolio site
+
+Plain HTML, CSS and JS. Open `index.html` to view it.
+
+This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
+(version 1798380413-6e94). Compared with older copies, the online page had:
+
+- a new Downloads section on the home page, with a disabled "coming soon" rig button
+- a `styles.css` fix for the logo squashing on phones
+
+## Before using a local copy on the PC
+
+The PC folder may hold changes that never reached the online page.
+**Compare and merge. Don't overwrite either side.**
+
+1. Clone this repo into a new folder next to the existing site folder:
+   `git clone https://github.com/Guruith/GRTH_Website.git`
+2. Compare the two folders file by file.
+3. Bring the PC-only changes into the cloned folder, keeping the Downloads section.
+4. Commit and push, then work from the cloned folder.
+
+## Rule for the rig download
+
+The downloadable rig is never listed as "Minecraft" anywhere on the site.
+The rig file has not been added yet.

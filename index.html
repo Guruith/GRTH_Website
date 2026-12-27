@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guruith Portfolio</title>
+  <meta name="claude:search" content="The portfolio site of Guruith, a 3D artist and animator. Opens with the big blue and white Guruith logo over a scene of blocky heroes, then a filterable grid of animations, scenes, characters and models. Deep blue, rounded and playful.">
+  <meta name="description" content="3D animation, characters and models by Preston M.B. Smith.">
+  <link rel="icon" href="logo/guruith-g.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home" id="top">
+
+<header class="nav">
+  <a class="nav-logo" href="index.html" aria-label="Guruith home"><img src="logo/guruith-logo.png" alt="Guruith"></a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#downloads">Downloads</a>
+    <a href="about.html">About me</a>
+    <a class="btn btn-small" href="#contact">Hire me</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-pictures" aria-hidden="true">
+      <img src="images/battlefield-1.jpg" alt="">
+      <img src="images/charge.jpg" alt="">
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-logo"><img src="logo/guruith-logo.png" alt="Guruith" width="1600" height="611"></h1>
+      <p>3D animation with a lot of character.</p>
+      <div class="buttons">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn btn-quiet" href="#contact">Hire me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap work" id="work">
+    <div class="work-head">
+      <h2>Work</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn" id="show-all" type="button">Show everything</button></div>
+  </section>
+
+  <section class="wrap about-teaser">
+    <div class="portrait"><img src="images/preston-placeholder.svg" alt="Photo of Preston coming soon"></div>
+    <div>
+      <h2>Hi, I'm Preston.</h2>
+      <p>I'm the 3D artist and animator behind Guruith. I make blocky characters, build the worlds they live in, and then get them into trouble.</p>
+      <a class="btn" href="about.html">More about me</a>
+    </div>
+  </section>
+</main>
+
+<section class="wrap" id="downloads" style="padding-top:48px;padding-bottom:48px">
+  <h2>Downloads</h2>
+  <p>My rig will be available to download here soon.</p>
+  <button class="btn" type="button" disabled style="opacity:.55;cursor:default">Download rig (coming soon)</button>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact me</h2>
+    <p>Got a character, a scene or a whole animation in mind? Tell me what you're making and when you need it.</p>
+    <a class="email" href="mailto:Business@Guruith.com">Business@Guruith.com</a>
+    <button class="btn copy-email" type="button">Copy email address</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="#top" aria-label="Back to top"><img src="logo/guruith-g.png" alt="Guruith"></a>
+  <p>© Guruith. All artwork by Preston M.B. Smith.</p>
+</footer>
+
+<script src="projects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
