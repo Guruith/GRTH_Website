@@ -78,10 +78,11 @@ h3 { font-size: 1.75rem; }
 .hero { position: relative; overflow-x: clip; height: 94vh; height: 94svh; min-height: 34rem; display: grid; align-items: end; justify-items: center; perspective: 1200px; }
 .hero-pictures img { mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-image: linear-gradient(#000 45%, #0008 68%, transparent 96%); -webkit-mask-image: linear-gradient(#000 45%, #0008 68%, transparent 96%); }
 .hero-pictures, .hero-pictures img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-pictures img { object-fit: cover; object-position: 50% 0; opacity: 0; animation: scene 16s infinite; }
-.hero-pictures img:nth-child(1) { object-position: 47% 0; animation-delay: -1.5s; }
-.hero-pictures img:nth-child(2) { object-position: 45% 0; animation-delay: 6.5s; }
-@keyframes scene { 0% { opacity: 0; scale: 1; } 8%, 50% { opacity: 1; } 58% { opacity: 0; scale: 1.07; } 100% { opacity: 0; scale: 1.07; } }
+.hero-pictures img { object-fit: cover; object-position: 50% 0; opacity: 0; animation: scene 24s infinite; }
+.hero-pictures img:nth-child(1) { object-position: 50% 0; animation-delay: -1.5s; }
+.hero-pictures img:nth-child(2) { object-position: 47% 0; animation-delay: 6.5s; }
+.hero-pictures img:nth-child(3) { object-position: 45% 0; animation-delay: 14.5s; }
+@keyframes scene { 0% { opacity: 0; scale: 1; } 5.333%, 33.333% { opacity: 1; } 38.667% { opacity: 0; scale: 1.07; } 100% { opacity: 0; scale: 1.07; } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#061a3099, #061a3000 24%) no-repeat; }
 .hero-content { position: relative; z-index: 1; padding: 0 1.25rem 4.5rem; display: grid; justify-items: center; gap: 1.2rem; text-align: center; }
 .hero-content p { font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 600; line-height: 1.3; }
