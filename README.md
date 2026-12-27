@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798384259-b4fb and
+(version 1798381702-6e2d). The online page is now at version 1798384357-c5af and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -39,10 +39,11 @@ Changes made after the copy, both here and online:
 - the Battlefield project has the Wynncraft mob update video
 - a Programs section on the Downloads page ("Coming soon"; add to `PROGRAMS` in
   `downloads.js`)
-- a mid-size Discord band: G logo + Discord logo, headline, text, member count, Join
+- a mid-size Discord band (site blues into violet), G logo + Discord logo, Join
   button. `logo/discord.svg`, `youtube.svg` and `x.svg` come from the
   simple-icons library, not the brands' own downloads
-- thin light lines between the home page sections
+- thin light lines between the home page sections, a square-edged Contact section
+  and a small V "scroll" arrow on the front picture
 - the footer says "© 2026 Guruith"
 - the background is dark, with a glow in the middle and a fine grain, the photo sways,
   and Downloads is centered
