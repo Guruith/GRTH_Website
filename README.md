@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798384161-23aa and
+(version 1798381702-6e2d). The online page is now at version 1798384259-b4fb and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -42,8 +42,9 @@ Changes made after the copy, both here and online:
 - a mid-size Discord band: G logo + Discord logo, headline, text, member count, Join
   button. `logo/discord.svg`, `youtube.svg` and `x.svg` come from the
   simple-icons library, not the brands' own downloads
+- thin light lines between the home page sections
 - the footer says "© 2026 Guruith"
-- the background is brighter in the middle with a fine grain, the photo sways,
+- the background is dark, with a glow in the middle and a fine grain, the photo sways,
   and Downloads is centered
 
 ## Before using a local copy on the PC
