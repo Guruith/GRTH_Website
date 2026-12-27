@@ -62,10 +62,11 @@
 <section class="wrap" id="discord">
   <div class="discord">
     <h2>Come join us!</h2>
-    <p>Guruith Creative is a Discord for people who make things: 3D rigging, game development, music, all of it. It's home base for my mods too, so bring your questions.</p>
+    <p>Guruith: Creativity is a Discord for people who make things: 3D rigging, game development, music, all of it. It's home base for my mods too, so bring your questions.</p>
     <ul class="discord-tags"><li>Creative</li><li>Gaming</li><li>Live streams</li></ul>
     <p>Pick what you're here for and hide the rest.</p>
-    <button class="btn" type="button" disabled>Join us (link soon)</button>
+    <p><strong id="discord-count">130+ members</strong></p>
+    <a class="btn" href="https://discord.gg/vdPFDEtgFv" target="_blank" rel="noopener">Join our Discord</a>
   </div>
 </section>
 
@@ -89,6 +90,13 @@
   <p>© Guruith. All artwork by Preston M.B. Smith.</p>
 </footer>
 
+<script>
+// Live member count from the Discord invite; the text on the page stays if this fails
+fetch('https://discord.com/api/v10/invites/vdPFDEtgFv?with_counts=true')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) { if (d && d.approximate_member_count) document.getElementById('discord-count').textContent = d.approximate_member_count + ' members'; })
+  .catch(function () {});
+</script>
 <script src="projects.js"></script>
 <script src="script.js"></script>
 </body>

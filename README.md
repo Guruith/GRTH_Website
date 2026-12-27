@@ -3,12 +3,12 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798380967-951f). Compared with older copies, the online page had:
+(version 1798381150-9f42). Compared with older copies, the online page had:
 
 - a new Downloads section on the home page, with a disabled "coming soon" rig button
 - a `styles.css` fix for the logo squashing on phones
 - "Hire me!" on the front-page button
-- a new Discord section on the home page
+- a new Discord section on the home page, with its join link
 
 ## Before using a local copy on the PC
 
