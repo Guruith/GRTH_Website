@@ -12,7 +12,7 @@
             A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
-  label     what it is, shown on the card: "Trailer", "Music video", "Wallpaper render"...
+  label     what it is, shown on the card: "Animated trailer", "Animated short", "Wallpaper render"...
   wip       optional, true shows "Work in progress"
   youtube   optional, a YouTube video id. Its page gets a
             "Watch on YouTube" button. (YouTube can't play inside the online page.)
@@ -33,7 +33,7 @@ window.PROJECTS = [
     slug: "adventure-awaits",
     title: "Adventure Awaits",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/video-adventure-awaits.svg",
     youtube: "2Gos__QDyss",
     text: "Co-directed and co-wrote this Hypixel SkyBlock short, plus rigging and layout."
@@ -42,7 +42,7 @@ window.PROJECTS = [
     slug: "dragonhearted",
     title: "Dragonhearted",
     type: "Animation",
-    label: "Music video",
+    label: "Animated music video",
     cover: "images/video-dragonhearted.svg",
     youtube: "07rtl-zcQhg",
     text: "CaptainSparklez music video. Animation, extra rigging, modeling and dynamics."
@@ -51,7 +51,7 @@ window.PROJECTS = [
     slug: "mine-all-day",
     title: "Mine All Day",
     type: "Animation",
-    label: "Music video",
+    label: "Animated music video",
     cover: "images/video-mine-all-day.svg",
     youtube: "UAlIq7BKNxg",
     text: "PewDiePie music video. Additional animation."
@@ -60,7 +60,7 @@ window.PROJECTS = [
     slug: "battlefield",
     title: "Battlefield",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/battlefield-1.jpg",
     youtube: "v-Q3WzfFzk4",
     text: "Three heroes, one llama and far too many zombies. From the Wynncraft Mob Update trailer.",
@@ -76,7 +76,7 @@ window.PROJECTS = [
     slug: "minecraft-live-2022",
     title: "Minecraft Live 2022",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/video-minecraft-live-2022.svg",
     youtube: "jMe3tdyjouM",
     text: "The announcement trailer for Minecraft Live 2022."
@@ -85,7 +85,7 @@ window.PROJECTS = [
     slug: "artistic-hallowing",
     title: "Artistic Hallowing",
     type: "Animation",
-    label: "Music video",
+    label: "Animated music video",
     cover: "images/video-artistic-hallowing.svg",
     youtube: "uTlDIyH_-5w",
     text: "A Bendy animated music video from Cubical."
@@ -94,7 +94,7 @@ window.PROJECTS = [
     slug: "build-battle-2",
     title: "Build Battle 2",
     type: "Animation",
-    label: "Short",
+    label: "Animated short",
     cover: "images/video-build-battle-2.svg",
     youtube: "Cd7LJ8FQfuw",
     text: "An Alex and Steve Life animation from Blue Monkey."
@@ -112,7 +112,7 @@ window.PROJECTS = [
     slug: "adorable-toast",
     title: "Adorable Toast",
     type: "Animation",
-    label: "Short",
+    label: "Animated short",
     cover: "images/video-adorable-toast.svg",
     youtube: "b2tEpTc6C9I",
     text: "A short animation from Blue Monkey."
@@ -139,7 +139,7 @@ window.PROJECTS = [
     slug: "scarecrow",
     title: "The Scarecrow",
     type: "Animation",
-    label: "Short",
+    label: "Animated short",
     cover: "images/video-scarecrow.svg",
     youtube: "af8O7-rw2Z0",
     text: "A short animation from Blue Monkey."
@@ -148,7 +148,7 @@ window.PROJECTS = [
     slug: "wynncraft-trailer",
     title: "Wynncraft Trailer",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/video-wynncraft-trailer.svg",
     youtube: "XhqASGo2MOE",
     text: "The official trailer for the Wynncraft server."
@@ -157,7 +157,7 @@ window.PROJECTS = [
     slug: "chilly",
     title: "Chilly",
     type: "Animation",
-    label: "Short",
+    label: "Animated short",
     cover: "images/video-chilly.svg",
     youtube: "Ew4YpKCXeYE",
     text: "My own short: a lost traveler meets an icy cold friend."
@@ -166,7 +166,7 @@ window.PROJECTS = [
     slug: "tactical-skeleton",
     title: "Tactical Skeleton",
     type: "Animation",
-    label: "Short",
+    label: "Animated short",
     cover: "images/video-tactical-skeleton.svg",
     youtube: "3w7tqRJQyuU",
     text: "My own short: Skelly tries some new tactics."
