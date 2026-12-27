@@ -157,7 +157,7 @@ window.PROJECTS = [
     slug: "chilly",
     title: "Chilly",
     type: "Animation",
-    label: "Short film",
+    label: "Short",
     cover: "images/video-chilly.svg",
     youtube: "Ew4YpKCXeYE",
     text: "My own short: a lost traveler meets an icy cold friend."
@@ -166,7 +166,7 @@ window.PROJECTS = [
     slug: "tactical-skeleton",
     title: "Tactical Skeleton",
     type: "Animation",
-    label: "Short film",
+    label: "Short",
     cover: "images/video-tactical-skeleton.svg",
     youtube: "3w7tqRJQyuU",
     text: "My own short: Skelly tries some new tactics."
