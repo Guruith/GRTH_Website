@@ -12,7 +12,7 @@
             A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
-  label     what it is, shown on the card: "Animated trailer", "Animated short", "Wallpaper render"...
+  label     what it is, shown on the card: "Animated trailer", "Animated short", "Wallpaper"...
   wip       optional, true shows "Work in progress"
   youtube   optional, a YouTube video id. Its page gets a
             "Watch on YouTube" button. (YouTube can't play inside the online page.)
@@ -175,7 +175,7 @@ window.PROJECTS = [
     slug: "charge",
     title: "Charge",
     type: "Render",
-    label: "Wallpaper render",
+    label: "Wallpaper",
     cover: "images/charge.jpg",
     text: "A whole wolf pack, mid-charge, coming straight for the camera.",
     gallery: [["images/wolf-model.jpg", "A wolf in its simplest form"]]
@@ -184,7 +184,7 @@ window.PROJECTS = [
     slug: "archer",
     title: "The Archer",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/archer.jpg",
     focus: "50% 15%",
     text: "Goggles up, bow drawn, eyes on the bullseye."
@@ -210,7 +210,7 @@ window.PROJECTS = [
     slug: "egg-thief",
     title: "The Egg Thief",
     type: "Render",
-    label: "Wallpaper render",
+    label: "Wallpaper",
     cover: "images/egg-thief.jpg",
     text: "It was only one egg. The chickens disagree."
   },
@@ -218,7 +218,7 @@ window.PROJECTS = [
     slug: "relic",
     title: "Relic",
     type: "Render",
-    label: "Character render",
+    label: "Wallpaper",
     cover: "images/relic.jpg",
     text: "A small hooded creature with a big stare, modeled in Maya and left on a stack of old library books.",
     gallery: [["images/relic-model.jpg", "Up close with the model"]]
@@ -227,7 +227,7 @@ window.PROJECTS = [
     slug: "spider",
     title: "Spider King",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/spider.jpg",
     text: "Half man, half spider, all trouble."
   },
@@ -235,7 +235,7 @@ window.PROJECTS = [
     slug: "warrior",
     title: "The Warrior",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/warrior.jpg",
     focus: "50% 10%",
     text: "Cape on, weapon over the shoulder. You can also find him leading the charge in Battlefield."
@@ -244,7 +244,7 @@ window.PROJECTS = [
     slug: "red",
     title: "Red",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/red.jpg",
     focus: "50% 10%",
     text: "Hood up, fists up. Red isn't here to talk."
@@ -253,7 +253,7 @@ window.PROJECTS = [
     slug: "gentleman",
     title: "The Gentleman",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/gentleman.jpg",
     focus: "50% 8%",
     text: "Top hat, monocle and a moustache that took longer than the hat."
@@ -262,7 +262,7 @@ window.PROJECTS = [
     slug: "pianist",
     title: "Late-Night Piano",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/pianist.jpg",
     focus: "50% 25%",
     text: "One piano, one bare bulb, no audience."
@@ -271,7 +271,7 @@ window.PROJECTS = [
     slug: "props",
     title: "Props",
     type: "Render",
-    label: "Prop render",
+    label: "Prop",
     cover: "images/barrels.jpg",
     text: "Lanterns, barrels and scaffolding: the small things that make a blocky world feel lived in.",
     gallery: [
@@ -284,7 +284,7 @@ window.PROJECTS = [
     slug: "zombie",
     title: "Zombie",
     type: "Render",
-    label: "Character render",
+    label: "Character",
     cover: "images/zombie.jpg",
     focus: "50% 8%",
     text: "Slouched, green and in no particular hurry."
@@ -293,7 +293,7 @@ window.PROJECTS = [
     slug: "forest-walk",
     title: "Forest Walk",
     type: "Render",
-    label: "Wallpaper render",
+    label: "Wallpaper",
     cover: "images/forest-walk.jpg",
     text: "A grass block for a hat, and somewhere to be."
   }
