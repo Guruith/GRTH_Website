@@ -12,9 +12,9 @@
             A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
-  label     what it is, shown on the card: "Music video", "Wallpaper render", "Program"...
+  label     what it is, shown on the card: "Trailer", "Music video", "Wallpaper render"...
   wip       optional, true shows "Work in progress"
-  youtube   optional, a YouTube video id. The card gets a "Video" tag and its page a
+  youtube   optional, a YouTube video id. Its page gets a
             "Watch on YouTube" button. (YouTube can't play inside the online page.)
   video     optional, a file ("videos/reel.mp4") or a YouTube link.
             The card gets a play button and the video sits at the top of the page.
@@ -33,7 +33,7 @@ window.PROJECTS = [
     slug: "adventure-awaits",
     title: "Adventure Awaits",
     type: "Animation",
-    label: "Animated trailer",
+    label: "Trailer",
     cover: "images/video-adventure-awaits.svg",
     youtube: "2Gos__QDyss",
     text: "Co-directed and co-wrote this Hypixel SkyBlock short, plus rigging and layout."
@@ -60,7 +60,7 @@ window.PROJECTS = [
     slug: "battlefield",
     title: "Battlefield",
     type: "Animation",
-    label: "Animated trailer",
+    label: "Trailer",
     cover: "images/battlefield-1.jpg",
     youtube: "v-Q3WzfFzk4",
     text: "Three heroes, one llama and far too many zombies. From the Wynncraft Mob Update trailer.",
@@ -76,7 +76,7 @@ window.PROJECTS = [
     slug: "minecraft-live-2022",
     title: "Minecraft Live 2022",
     type: "Animation",
-    label: "Animated trailer",
+    label: "Trailer",
     cover: "images/video-minecraft-live-2022.svg",
     youtube: "jMe3tdyjouM",
     text: "The announcement trailer for Minecraft Live 2022."
@@ -94,7 +94,7 @@ window.PROJECTS = [
     slug: "build-battle-2",
     title: "Build Battle 2",
     type: "Animation",
-    label: "3D animation",
+    label: "Short",
     cover: "images/video-build-battle-2.svg",
     youtube: "Cd7LJ8FQfuw",
     text: "An Alex and Steve Life animation from Blue Monkey."
@@ -103,7 +103,7 @@ window.PROJECTS = [
     slug: "everything-challenge",
     title: "The Everything Challenge",
     type: "Animation",
-    label: "Intro animation",
+    label: "Intro",
     cover: "images/video-everything-challenge.svg",
     youtube: "Yv57r0DWWcY",
     text: "Series animation for Joey Graceffa Games. Animation by Guruith."
@@ -112,7 +112,7 @@ window.PROJECTS = [
     slug: "adorable-toast",
     title: "Adorable Toast",
     type: "Animation",
-    label: "3D animation",
+    label: "Short",
     cover: "images/video-adorable-toast.svg",
     youtube: "b2tEpTc6C9I",
     text: "A short animation from Blue Monkey."
@@ -121,7 +121,7 @@ window.PROJECTS = [
     slug: "far-lands",
     title: "Far Lands, Episode 4",
     type: "Animation",
-    label: "Intro animation",
+    label: "Intro",
     cover: "images/video-far-lands.svg",
     youtube: "ai-8CJwVyac",
     text: "YouTuber intro work for the Far Lands series."
@@ -130,7 +130,7 @@ window.PROJECTS = [
     slug: "advent-calendar",
     title: "The Grinch, Advent Day 6",
     type: "Animation",
-    label: "Intro animation",
+    label: "Intro",
     cover: "images/video-advent-calendar.svg",
     youtube: "wsaJdl-M_ME",
     text: "YouTuber intro work for an advent calendar series."
@@ -139,7 +139,7 @@ window.PROJECTS = [
     slug: "scarecrow",
     title: "The Scarecrow",
     type: "Animation",
-    label: "3D animation",
+    label: "Short",
     cover: "images/video-scarecrow.svg",
     youtube: "af8O7-rw2Z0",
     text: "A short animation from Blue Monkey."
@@ -148,7 +148,7 @@ window.PROJECTS = [
     slug: "wynncraft-trailer",
     title: "Wynncraft Trailer",
     type: "Animation",
-    label: "Animated trailer",
+    label: "Trailer",
     cover: "images/video-wynncraft-trailer.svg",
     youtube: "XhqASGo2MOE",
     text: "The official trailer for the Wynncraft server."
