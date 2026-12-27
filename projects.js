@@ -232,14 +232,6 @@ window.PROJECTS = [
     text: "Half man, half spider, all trouble."
   },
   {
-    slug: "night-fortress",
-    title: "Night Fortress",
-    type: "Render",
-    label: "Wallpaper render",
-    cover: "images/night-fortress.jpg",
-    text: "A fortress after dark, lit from the inside."
-  },
-  {
     slug: "warrior",
     title: "The Warrior",
     type: "Render",
@@ -258,14 +250,6 @@ window.PROJECTS = [
     text: "Hood up, fists up. Red isn't here to talk."
   },
   {
-    slug: "sheep",
-    title: "Two Blue Sheep",
-    type: "Render",
-    label: "Wallpaper render",
-    cover: "images/sheep.jpg",
-    text: "One is grazing. The other has just remembered something."
-  },
-  {
     slug: "gentleman",
     title: "The Gentleman",
     type: "Render",
@@ -275,14 +259,6 @@ window.PROJECTS = [
     text: "Top hat, monocle and a moustache that took longer than the hat."
   },
   {
-    slug: "mountain-cabin",
-    title: "Mountain Cabin",
-    type: "Render",
-    label: "Wallpaper render",
-    cover: "images/mountain-cabin.jpg",
-    text: "A small cabin with a very big view."
-  },
-  {
     slug: "pianist",
     title: "Late-Night Piano",
     type: "Render",
@@ -290,15 +266,6 @@ window.PROJECTS = [
     cover: "images/pianist.jpg",
     focus: "50% 25%",
     text: "One piano, one bare bulb, no audience."
-  },
-  {
-    slug: "llama",
-    title: "Pack Llama",
-    type: "Render",
-    label: "Character render",
-    cover: "images/llama.jpg",
-    focus: "50% 25%",
-    text: "Ready to travel, and judging you for how much you packed."
   },
   {
     slug: "props",
@@ -329,14 +296,5 @@ window.PROJECTS = [
     label: "Wallpaper render",
     cover: "images/forest-walk.jpg",
     text: "A grass block for a hat, and somewhere to be."
-  },
-  {
-    slug: "villager",
-    title: "The Villager",
-    type: "Render",
-    label: "Character render",
-    cover: "images/villager.jpg",
-    focus: "50% 12%",
-    text: "Long robe, longer day."
   }
 ];

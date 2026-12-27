@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798389637-2383 and
+(version 1798381702-6e2d). The online page is now at version 1798389771-341b and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -76,6 +76,9 @@ Preston!" down to Featured Projects). This replaces the "links centered" line ab
 
 The YouTube player only shows on a real web address. In the online preview or from
 a folder on a computer, the picture shows and opens YouTube (that avoids error 153).
+
+Taken off the site "for now" (pictures kept in `images/`): The Villager, Pack Llama,
+Mountain Cabin, Two Blue Sheep and Night Fortress. About now shows Charge for "Scenes".
 
 ## Before using a local copy on the PC
 
