@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798389484-eb94 and
+(version 1798381702-6e2d). The online page is now at version 1798389637-2383 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -62,7 +62,7 @@ Changes made after the copy, both here and online:
 
 Later changes on the same day, which replace anything above that disagrees:
 
-- project tabs are All, Animation, Renders, Models and Behind the Scenes (`type` in
+- project tabs are All, Animation, Renders & Models and Behind the Scenes (`type` in
   `projects.js`); a tab with nothing in it hides. A project with a `link` is a blog
   card that opens that address (none added yet)
 - the contact form is about 25% smaller and only on Home and About. On other pages

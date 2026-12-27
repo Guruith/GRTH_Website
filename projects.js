@@ -7,7 +7,8 @@
 
   slug      short id for the page address: letters, numbers and dashes only
   title     the project name
-  type      "Animation", "Render", "Model" or "Behind the Scenes". This is the tab it sits under.
+  type      "Animation", "Render" or "Behind the Scenes". This is the tab it sits under.
+            "Render" shows as "Renders & Models": finished models you want to show off go there. Unfinished work is "Behind the Scenes".
             A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
@@ -216,8 +217,8 @@ window.PROJECTS = [
   {
     slug: "relic",
     title: "Relic",
-    type: "Model",
-    label: "3D model",
+    type: "Render",
+    label: "Character render",
     cover: "images/relic.jpg",
     text: "A small hooded creature with a big stare, modeled in Maya and left on a stack of old library books.",
     gallery: [["images/relic-model.jpg", "Up close with the model"]]
@@ -302,8 +303,8 @@ window.PROJECTS = [
   {
     slug: "props",
     title: "Props",
-    type: "Model",
-    label: "3D model",
+    type: "Render",
+    label: "Prop render",
     cover: "images/barrels.jpg",
     text: "Lanterns, barrels and scaffolding: the small things that make a blocky world feel lived in.",
     gallery: [
