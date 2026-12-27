@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798385276-9b21 and
+(version 1798381702-6e2d). The online page is now at version 1798385429-288d and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -46,7 +46,7 @@ Changes made after the copy, both here and online:
   and a small V "scroll" arrow on the front picture
 - the Adventure Awaits thumbnail is the first front-page picture
   (`images/adventure-awaits.jpg`, 1280x720)
-- the Work section is titled "Selected Projects", with a big video slider on top
+- the Work section is titled "Featured Projects", with a big video slider on top
   (pick the videos in `FEATURED` in `projects.js`). It has arrows
   and dots, moves every 5s, and waits 20s after a tap (`PACE`, `REST` in `script.js`)
 - a "Join Discord" button at the top right of every page, and a big join button
