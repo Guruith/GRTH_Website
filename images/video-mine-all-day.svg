@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#061a30"/><stop offset="1" stop-color="#2b7fb5"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/><rect x="110" y="110" width="120" height="120" rx="18" fill="#eef4f8" opacity="0.14"/><rect x="230" y="230" width="70" height="70" rx="18" fill="#eef4f8" opacity="0.1"/><rect x="1370" y="620" width="150" height="150" rx="18" fill="#eef4f8" opacity="0.12"/><rect x="1260" y="740" width="80" height="80" rx="18" fill="#eef4f8" opacity="0.09"/><rect x="1420" y="140" width="60" height="60" rx="18" fill="#eef4f8" opacity="0.1"/>
+<g font-family="'Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="800" y="370" font-size="56" fill="#cfe6f4">Made for</text>
+<text x="800" y="540" font-size="150" fill="#ffffff">PewDiePie</text>
+</g><rect x="680" y="610" width="240" height="14" rx="7" fill="#2ea8ff"/>
+</svg>

@@ -8,6 +8,7 @@ const card = (p, big = false) => `
     <div class="card-picture">
       <img src="${safe(p.cover)}" alt="" loading="lazy"${p.focus ? ` style="object-position:${safe(p.focus)}"` : ''}>
       ${p.video ? '<span class="play"></span>' : ''}
+      ${p.youtube ? '<span class="tag">Video</span>' : ''}
     </div>
     <div class="card-name">${safe(p.title)}</div>
     <p class="card-text">${safe(p.text)}</p>
@@ -20,7 +21,7 @@ bar();
 
 /* ---------- Home page: filters and grid ---------- */
 if ($('#filters')) {
-  const FIRST = 9; // how many projects show before "Show everything"
+  const FIRST = 19; // the big feature plus 18: every video, and rows of 3 or 2 come out even
   const types = ['All', ...new Set(PROJECTS.map(p => p.type))];
   const plural = { Scene: 'Scenes', Character: 'Characters', Model: 'Models', Rig: 'Rigs', 'Music video': 'Music videos' };
   let type = 'All', everything = false;
@@ -97,7 +98,10 @@ if ($('#project')) {
     const gallery = p.gallery || [];
 
     document.title = `${p.title}, Guruith`;
-    $('#stage').innerHTML = p.video ? player(p) : shot(p.cover, p.title);
+    const watch = p.youtube ? `https://www.youtube.com/watch?v=${safe(p.youtube)}` : '';
+    $('#stage').innerHTML = watch
+      ? `<a class="still" href="${watch}" target="_blank" rel="noopener"><img src="${safe(p.cover)}" alt="${safe(p.title)}"><span class="tag">Video</span></a><a class="btn" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a>`
+      : p.video ? player(p) : shot(p.cover, p.title);
     $('#title').textContent = p.title;
     $('#text').textContent = p.text;
     $('#story').innerHTML = (p.story || []).map(part => part.images

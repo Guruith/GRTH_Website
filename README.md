@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798382868-e457 and
+(version 1798381702-6e2d). The online page is now at version 1798383310-85ee and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -23,6 +23,9 @@ Changes made after the copy, both here and online:
 - faint left and right arrows on the front-page picture
 - 16:9 project cards that zoom a little when you point at them
 - bigger, centered card titles with a short description under each
+- 15 videos lead the home page, each with a "Watch on YouTube" page (list in
+  `projects.js`). Their covers are title tiles in `images/video-*.svg`; real
+  thumbnails can replace them by changing `cover` in `projects.js`
 - "Hire me" now fits on small phones (checked at 360px wide)
 
 ## Before using a local copy on the PC

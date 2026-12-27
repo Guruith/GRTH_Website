@@ -89,12 +89,16 @@ h3 { font-size: 1.75rem; }
 .filters button { border: 0; border-radius: .8rem; background: none; color: var(--face); font: 600 1.05rem/1.3 var(--body); padding: .65rem 1rem; cursor: pointer; transition: background .15s; }
 .filters button:hover { background: #ffffff1f; }
 .filters button[aria-pressed="true"] { background: var(--face); color: #0d4168; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.6rem; }
-.grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Cards sit in rows, and a last row that is not full stays centered */
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.2rem 1.6rem; }
+.grid > .card { width: calc((100% - 3.2rem) / 3 - .1px); }
+.grid.few > .card { width: calc((100% - 1.6rem) / 2 - .1px); }
+.grid > .card.big { width: 100%; }
 .card { text-decoration: none; min-width: 0; display: flex; flex-direction: column; }
-.card.big { grid-area: span 2 / span 2; }
+.card.big { grid-column: 1 / -1; margin-bottom: 1.5rem; }
+.card.big .card-name { font-size: 2.8rem; }
+.card.big .card-text { font-size: 1.3rem; max-width: 50ch; }
 .card-picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; border-radius: var(--round); transition: transform .2s, box-shadow .2s; }
-.card.big { align-self: start; }
 .card-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: scale .3s; }
 .card:hover .card-picture img, .card:focus-visible .card-picture img { scale: 1.08; }
 .card:hover .card-picture, .card:focus-visible .card-picture {
@@ -182,8 +186,8 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 
 /* Tablets */
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card.big { grid-area: span 1 / span 2; }
+  .grid > .card { width: calc((100% - 1.6rem) / 2 - .1px); }
+  .grid > .card.big { width: 100%; }
   .about-teaser { gap: 3rem; }
   .about-intro { gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); }
 }
@@ -196,7 +200,7 @@ figcaption { color: var(--sky); margin-top: .7rem; }
   .nav nav a:not(.btn) { font-size: .9rem; }
   .home .nav:not(.past-hero) { justify-content: flex-end; }
   .grid, .grid.few, .skills, .gallery, .about-teaser, .about-intro { grid-template-columns: minmax(0, 1fr); }
-  .card.big { grid-area: auto; }
+  .grid > .card, .grid.few > .card { width: 100%; }
   .portrait { width: min(17rem, 80%); margin-inline: auto; }
   .about-intro .portrait { order: -1; }
   .pictures { gap: 1rem; }
@@ -233,3 +237,9 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 .hero-next { right: .75rem; }
 .hero-pictures.manual img { animation: none; opacity: 0; transition: opacity .5s; }
 .hero-pictures.manual img.on { opacity: 1; }
+
+/* Video cards say so on the picture */
+.tag { position: absolute; left: .7rem; top: .7rem; z-index: 1; border-radius: .6rem; padding: .35rem .7rem; background: #061a30e6; color: #fff; font: 700 .95rem/1.3 var(--body); }
+.stage { gap: 1.6rem; }
+.still { position: relative; display: block; width: min(100%, 66rem); }
+.still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }

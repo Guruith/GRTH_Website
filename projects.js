@@ -10,6 +10,8 @@
   type      Animation, Scene, Character, Model... A new type makes a new filter.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
+  youtube   optional, a YouTube video id. The card gets a "Video" tag and its page a
+            "Watch on YouTube" button. (YouTube can't play inside the online page.)
   video     optional, a file ("videos/reel.mp4") or a YouTube link.
             The card gets a play button and the video sits at the top of the page.
   text      the short description
@@ -18,12 +20,124 @@
 */
 window.PROJECTS = [
   {
-    slug: "charge",
-    title: "Charge",
-    type: "Scene",
-    cover: "images/charge.jpg",
-    text: "A whole wolf pack, mid-charge, coming straight for the camera.",
-    gallery: [["images/wolf-model.jpg", "A wolf in its simplest form"]]
+    slug: "adventure-awaits",
+    title: "Adventure Awaits",
+    type: "Animation",
+    cover: "images/video-adventure-awaits.svg",
+    youtube: "2Gos__QDyss",
+    text: "Co-directed and co-wrote this Hypixel SkyBlock short, plus rigging and layout."
+  },
+  {
+    slug: "dragonhearted",
+    title: "Dragonhearted",
+    type: "Animation",
+    cover: "images/video-dragonhearted.svg",
+    youtube: "07rtl-zcQhg",
+    text: "CaptainSparklez music video. Animation, extra rigging, modeling and dynamics."
+  },
+  {
+    slug: "mine-all-day",
+    title: "Mine All Day",
+    type: "Animation",
+    cover: "images/video-mine-all-day.svg",
+    youtube: "UAlIq7BKNxg",
+    text: "PewDiePie music video. Additional animation."
+  },
+  {
+    slug: "minecraft-live-2022",
+    title: "Minecraft Live 2022",
+    type: "Animation",
+    cover: "images/video-minecraft-live-2022.svg",
+    youtube: "jMe3tdyjouM",
+    text: "The announcement trailer for Minecraft Live 2022."
+  },
+  {
+    slug: "artistic-hallowing",
+    title: "Artistic Hallowing",
+    type: "Animation",
+    cover: "images/video-artistic-hallowing.svg",
+    youtube: "uTlDIyH_-5w",
+    text: "A Bendy animated music video from Cubical."
+  },
+  {
+    slug: "build-battle-2",
+    title: "Build Battle 2",
+    type: "Animation",
+    cover: "images/video-build-battle-2.svg",
+    youtube: "Cd7LJ8FQfuw",
+    text: "An Alex and Steve Life animation from Blue Monkey."
+  },
+  {
+    slug: "everything-challenge",
+    title: "The Everything Challenge",
+    type: "Animation",
+    cover: "images/video-everything-challenge.svg",
+    youtube: "Yv57r0DWWcY",
+    text: "Series animation for Joey Graceffa Games. Animation by Guruith."
+  },
+  {
+    slug: "adorable-toast",
+    title: "Adorable Toast",
+    type: "Animation",
+    cover: "images/video-adorable-toast.svg",
+    youtube: "b2tEpTc6C9I",
+    text: "A short animation from Blue Monkey."
+  },
+  {
+    slug: "far-lands",
+    title: "Far Lands, Episode 4",
+    type: "Animation",
+    cover: "images/video-far-lands.svg",
+    youtube: "ai-8CJwVyac",
+    text: "YouTuber intro work for the Far Lands series."
+  },
+  {
+    slug: "advent-calendar",
+    title: "The Grinch, Advent Day 6",
+    type: "Animation",
+    cover: "images/video-advent-calendar.svg",
+    youtube: "wsaJdl-M_ME",
+    text: "YouTuber intro work for an advent calendar series."
+  },
+  {
+    slug: "scarecrow",
+    title: "The Scarecrow",
+    type: "Animation",
+    cover: "images/video-scarecrow.svg",
+    youtube: "af8O7-rw2Z0",
+    text: "A short animation from Blue Monkey."
+  },
+  {
+    slug: "wynncraft-trailer",
+    title: "Wynncraft Trailer",
+    type: "Animation",
+    cover: "images/video-wynncraft-trailer.svg",
+    youtube: "XhqASGo2MOE",
+    text: "The official trailer for the Wynncraft server."
+  },
+  {
+    slug: "wynncraft-mob-update",
+    title: "Wynncraft Mob Update",
+    type: "Animation",
+    cover: "images/video-wynncraft-mob-update.svg",
+    youtube: "v-Q3WzfFzk4",
+    text: "Animated trailer for the 1.12 Mob Update."
+  },
+  {
+    slug: "chilly",
+    title: "Chilly",
+    type: "Animation",
+    cover: "images/video-chilly.svg",
+    youtube: "Ew4YpKCXeYE",
+    text: "My own short: a lost traveler meets an icy cold friend."
+  },
+  {
+    slug: "tactical-skeleton",
+    title: "Tactical Skeleton",
+    type: "Animation",
+    cover: "images/video-tactical-skeleton.svg",
+    youtube: "3w7tqRJQyuU",
+    text: "My own short: Skelly tries some new tactics."
   },
   {
     slug: "battlefield",
@@ -37,6 +151,14 @@ window.PROJECTS = [
       ["images/battlefield-4.jpg", "Night falls on the horde"],
       ["images/battlefield-5.jpg", "Direct hit"]
     ]
+  },
+  {
+    slug: "charge",
+    title: "Charge",
+    type: "Scene",
+    cover: "images/charge.jpg",
+    text: "A whole wolf pack, mid-charge, coming straight for the camera.",
+    gallery: [["images/wolf-model.jpg", "A wolf in its simplest form"]]
   },
   {
     slug: "archer",
