@@ -15,13 +15,13 @@ const fallBack = img => {
 document.addEventListener('error', e => { if (e.target.dataset && e.target.dataset.yt) fallBack(e.target); }, true);
 // YouTube answers a missing big thumbnail with a tiny grey one
 document.addEventListener('load', e => { const i = e.target; if (i.dataset && i.dataset.yt && i.naturalWidth <= 120) fallBack(i); }, true);
-const chips = p => [p.label || (p.youtube && 'Video'), p.wip && 'Work in progress'].filter(Boolean)
+const chips = p => [p.label, p.wip && 'Work in progress'].filter(Boolean)
   .map(t => `<span class="tag${t === 'Work in progress' ? ' wip' : ''}">${safe(t)}</span>`).join('');
 
 const card = (p, big = false) => `
   <a class="card${big ? ' big' : ''}" href="project.html#${safe(p.slug)}">
     <div class="card-picture">
-      ${picture(p, true)}
+      ${picture(p, !big)}
       ${p.video ? '<span class="play"></span>' : ''}
       <span class="tags">${chips(p)}</span>
     </div>
@@ -36,7 +36,54 @@ bar();
 
 /* ---------- Home page: filters and grid ---------- */
 if ($('#filters')) {
-  const FIRST = 19; // the big feature plus 18: every video, and rows of 3 or 2 come out even
+  const FIRST = 18; // under the slider: every video, and rows of 3 or 2 come out even
+  const featured = (window.FEATURED || []).map(slug => PROJECTS.find(p => p.slug === slug)).filter(Boolean);
+  // the big slider: it moves on by itself, and you can swipe it, use the arrows or pick a dot
+  const PACE = 5000, REST = 20000; // normal wait, and the long wait after someone takes over
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = 0, timer, settle;
+  const slider = () => !featured.length ? '' : `<div class="feature">
+    <div class="feature-track">${featured.map(p => card(p, true)).join('')}</div>
+    ${featured.length > 1 ? `<button type="button" class="feature-arrow feature-prev" data-step="-1" aria-label="Previous video">\u2039</button>
+    <button type="button" class="feature-arrow feature-next" data-step="1" aria-label="Next video">\u203A</button>
+    <div class="feature-dots">${featured.map((p, i) => `<button type="button" class="feature-dot" data-go="${i}" aria-label="Show ${safe(p.title)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
+  </div>`;
+  const light = () => document.querySelectorAll('.feature-dot').forEach((d, i) => d.setAttribute('aria-current', i === at));
+  const slideTo = i => {
+    const track = $('.feature-track');
+    at = (i + featured.length) % featured.length;
+    track.scrollTo({ left: at * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    light();
+  };
+  const wait = time => {
+    clearTimeout(timer);
+    if (still || featured.length < 2) return;
+    timer = setTimeout(() => {
+      if (!document.hidden && $('.feature-track')) slideTo(at + 1);
+      wait(PACE);
+    }, time);
+  };
+  // after a redraw: start from the first video, and keep the dots right when someone swipes
+  const start = () => {
+    at = 0;
+    const track = $('.feature-track');
+    if (!track) return clearTimeout(timer);
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = setTimeout(() => { at = Math.round(track.scrollLeft / track.clientWidth); light(); }, 120);
+    }, { passive: true });
+    wait(PACE);
+  };
+  $('#grid').addEventListener('click', e => {
+    const control = e.target.closest('.feature-arrow, .feature-dot');
+    if (!control) return;
+    slideTo(control.dataset.go ? Number(control.dataset.go) : at + Number(control.dataset.step));
+    wait(REST);
+  });
+  ['touchstart', 'wheel'].forEach(kind => $('#grid').addEventListener(kind, e => {
+    if (e.target.closest('.feature') && (kind === 'touchstart' || Math.abs(e.deltaX) > Math.abs(e.deltaY))) wait(REST);
+  }, { passive: true }));
+
   const types = ['All', ...new Set(PROJECTS.map(p => p.type))];
   const plural = { Scene: 'Scenes', Character: 'Characters', Model: 'Models', Rig: 'Rigs', 'Music video': 'Music videos' };
   let type = 'All', everything = false;
@@ -44,7 +91,8 @@ if ($('#filters')) {
   const draw = () => {
     const list = type === 'All' ? PROJECTS : PROJECTS.filter(p => p.type === type);
     const shown = type === 'All' && !everything ? list.slice(0, FIRST) : list;
-    $('#grid').innerHTML = shown.map((p, i) => card(p, type === 'All' && i === 0)).join('');
+    $('#grid').innerHTML = (type === 'All' ? slider() : '') + shown.map(p => card(p)).join('');
+    start();
     $('#grid').classList.toggle('few', shown.length < 3);
     $('.more').hidden = shown.length === list.length;
     document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
@@ -115,7 +163,7 @@ if ($('.hero')) {
 /* ---------- Project pages ---------- */
 if ($('#project')) {
   const shot = (file, label) => `<button class="shot" type="button" aria-label="View full size: ${safe(label)}"><img src="${safe(file)}" alt="${safe(label)}"></button>`;
-  const picture = ([file, caption]) => `<figure>${shot(file, caption)}<figcaption>${safe(caption)}</figcaption></figure>`;
+  const figure = ([file, caption]) => `<figure>${shot(file, caption)}<figcaption>${safe(caption)}</figcaption></figure>`;
 
   const player = p => {
     const youtube = p.video.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
@@ -152,9 +200,9 @@ if ($('#project')) {
     $('#title').textContent = p.title;
     $('#text').textContent = p.text;
     $('#story').innerHTML = (p.story || []).map(part => part.images
-      ? `<div class="pictures${part.images.length === 1 ? ' one' : ''}">${part.images.map(picture).join('')}</div>`
+      ? `<div class="pictures${part.images.length === 1 ? ' one' : ''}">${part.images.map(figure).join('')}</div>`
       : `<h2>${safe(part.heading)}</h2><p>${safe(part.text)}</p>`).join('');
-    $('#gallery').innerHTML = gallery.map(picture).join('');
+    $('#gallery').innerHTML = gallery.map(figure).join('');
     $('#gallery').classList.toggle('one', gallery.length === 1);
     $('#more').innerHTML = [1, 2, 3].map(n => card(PROJECTS[(i + n) % PROJECTS.length])).join('');
     scrollTo({ top: 0, behavior: 'instant' });

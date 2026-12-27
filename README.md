@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798384565-fd41 and
+(version 1798381702-6e2d). The online page is now at version 1798385276-9b21 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -46,6 +46,15 @@ Changes made after the copy, both here and online:
   and a small V "scroll" arrow on the front picture
 - the Adventure Awaits thumbnail is the first front-page picture
   (`images/adventure-awaits.jpg`, 1280x720)
+- the Work section is titled "Selected Projects", with a big video slider on top
+  (pick the videos in `FEATURED` in `projects.js`). It has arrows
+  and dots, moves every 5s, and waits 20s after a tap (`PACE`, `REST` in `script.js`)
+- a "Join Discord" button at the top right of every page, and a big join button
+  in the Discord band
+- the Hypixel H is painted out of the front-page Adventure Awaits picture
+  (untouched copy: `images/adventure-awaits-original.jpg`)
+- a thin "Worked with" row under "Hi, I'm Preston" (names stand in for logos)
+- the Downloads section is tighter and marked with a download icon
 - the footer says "© 2026 Guruith"
 - the background is dark, with a glow in the middle and a fine grain, the photo sways,
   and Downloads is centered

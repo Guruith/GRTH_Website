@@ -20,6 +20,10 @@
   story     optional, a longer write-up: { heading, text } or { images: [[file, caption], ...] }
   gallery   optional, extra pictures: [file, caption]
 */
+// The big slider at the top of Selected Projects shows these, in this order.
+// Use the slug of any project below. They stay in the normal list too.
+window.FEATURED = ['adventure-awaits', 'dragonhearted', 'mine-all-day'];
+
 window.PROJECTS = [
   {
     slug: "adventure-awaits",
