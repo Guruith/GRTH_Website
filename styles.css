@@ -93,9 +93,10 @@ h3 { font-size: 1.75rem; }
 .grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { text-decoration: none; min-width: 0; display: flex; flex-direction: column; }
 .card.big { grid-area: span 2 / span 2; }
-.card-picture { position: relative; aspect-ratio: 4 / 3; border-radius: var(--round); transition: transform .2s, box-shadow .2s; }
-.card.big .card-picture { flex: 1; aspect-ratio: auto; min-height: 0; }
-.card-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.card-picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; border-radius: var(--round); transition: transform .2s, box-shadow .2s; }
+.card.big { align-self: start; }
+.card-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: scale .3s; }
+.card:hover .card-picture img, .card:focus-visible .card-picture img { scale: 1.08; }
 .card:hover .card-picture, .card:focus-visible .card-picture {
   transform: translate(6px, -6px);
   box-shadow: -1px 1px 0 var(--blue), -2px 2px 0 var(--blue), -4px 4px 0 var(--blue), -6px 6px 0 var(--blue), -8px 8px 0 var(--blue-side), -10px 10px 0 var(--blue-side), -12px 12px 0 var(--blue-side);
@@ -182,7 +183,6 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 /* Tablets */
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card.big .card-picture { flex: none; aspect-ratio: 4 / 3; }
   .card.big { grid-area: span 1 / span 2; }
   .about-teaser { gap: 3rem; }
   .about-intro { gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); }
