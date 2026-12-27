@@ -172,10 +172,19 @@ if ($('#project')) {
   const shot = (file, label) => `<button class="shot" type="button" aria-label="View full size: ${safe(label)}"><img src="${safe(file)}" alt="${safe(label)}"></button>`;
   const figure = ([file, caption]) => `<figure>${shot(file, caption)}<figcaption>${safe(caption)}</figcaption></figure>`;
 
+  // YouTube's player only works when the page has its own web address to send along. Inside a preview
+  // window or from a folder on a computer it shows "error 153", so there the picture links to YouTube.
+  const canPlay = /^https?:$/.test(location.protocol) && window.origin !== 'null' && window === window.top
+    && !/(^|\.)(claude\.ai|claude\.site|claudeusercontent\.com)$/.test(location.hostname);
+  const linked = (p, id) => `<a class="still" href="https://www.youtube.com/watch?v=${safe(id)}" target="_blank" rel="noopener" aria-label="Watch ${safe(p.title)} on YouTube">${picture(p)}</a>`;
+  const embed = (p, id) => canPlay
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${safe(id)}" referrerpolicy="strict-origin-when-cross-origin" title="${safe(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    : linked(p, id);
+
   const player = p => {
     const youtube = p.video.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
     return youtube
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${youtube[1]}" title="${safe(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`
+      ? embed(p, youtube[1])
       : `<video src="${safe(p.video)}" poster="${safe(p.cover)}" controls playsinline preload="metadata"></video>`;
   };
 
@@ -183,7 +192,7 @@ if ($('#project')) {
   let blocked = false, current;
   const still = p => {
     const frame = $('#stage iframe');
-    if (frame) frame.outerHTML = `<a class="still" href="https://www.youtube.com/watch?v=${safe(p.youtube)}" target="_blank" rel="noopener" aria-label="Watch ${safe(p.title)} on YouTube">${picture(p)}</a>`;
+    if (frame) frame.outerHTML = linked(p, p.youtube);
   };
   document.addEventListener('securitypolicyviolation', e => {
     if (/frame|child/.test(e.effectiveDirective) && String(e.blockedURI).includes('youtube')) { blocked = true; if (current) still(current); }
@@ -199,7 +208,7 @@ if ($('#project')) {
     document.title = `${p.title}, Guruith`;
     const watch = p.youtube ? `https://www.youtube.com/watch?v=${safe(p.youtube)}` : '';
     $('#stage').innerHTML = watch
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${safe(p.youtube)}" title="${safe(p.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe><a class="btn" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a>`
+      ? `${embed(p, p.youtube)}<a class="btn" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a>`
       : p.video ? player(p) : shot(p.cover, p.title);
     current = p;
     if (blocked && watch) still(p);
@@ -252,6 +261,19 @@ document.querySelectorAll('.copy-email').forEach(button => button.addEventListen
   }
   setTimeout(() => { button.textContent = 'Copy email address'; }, 2200);
 }));
+
+// The message box grows as you type, so there's never a scroll bar inside it
+document.querySelectorAll('.contact-form textarea').forEach(box => {
+  const grow = () => {
+    const at = scrollY;
+    box.style.height = 'auto';
+    box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`;
+    if (scrollY !== at) scrollTo({ top: at, behavior: 'instant' }); // stay put while it resizes
+  };
+  box.addEventListener('input', grow);
+  addEventListener('resize', () => { if (box.value) grow(); });
+  box.form.addEventListener('reset', () => { box.style.height = ''; });
+});
 
 // Contact form: sends to the address in the form's action, and says so if there isn't one yet
 document.querySelectorAll('.contact-form').forEach(form => form.addEventListener('submit', async event => {

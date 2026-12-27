@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798386113-2574 and
+(version 1798381702-6e2d). The online page is now at version 1798386235-aa2f and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -73,6 +73,9 @@ Later changes on the same day, which replace anything above that disagrees:
 Also: the top bar now keeps the logo at the left edge and everything else at the
 right edge, and there are two down arrows on Home (front picture, and under "Hi, I'm
 Preston!" down to Featured Projects). This replaces the "links centered" line above.
+
+The YouTube player only shows on a real web address. In the online preview or from
+a folder on a computer, the picture shows and opens YouTube (that avoids error 153).
 
 ## Before using a local copy on the PC
 
