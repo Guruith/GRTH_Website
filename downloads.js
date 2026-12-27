@@ -1,7 +1,7 @@
 // Add a download here: it gets a card on downloads.html and its own page.
 // cover: its picture. file: the file or link; leave it '' until there is one.
 window.DOWNLOADS = [
-  { slug: 'rig', title: 'My rig', cover: 'logo/guruith-g.png', text: 'My public character rig. It will be available to download here soon.', file: '' }
+  { slug: 'rig', title: 'My rig', cover: 'logo/guruith-logo.png', text: 'My public character rig. It will be available to download here soon.', file: '' }
 ];
 
 (() => {
