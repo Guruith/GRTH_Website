@@ -45,6 +45,25 @@ if ($('#filters')) {
 /* ---------- Home page: the big logo ---------- */
 if ($('.hero')) {
   const hero = $('.hero'), logo = $('.hero-logo img');
+  // faint arrows to step through the front pictures; the first press stops the automatic fade
+  const box = $('.hero-pictures'), pictures = [...box.querySelectorAll('img')];
+  const step = by => {
+    const opacity = img => Number(getComputedStyle(img).opacity);
+    let now = pictures.findIndex(img => img.classList.contains('on'));
+    if (now < 0) now = pictures.reduce((best, img, i) => opacity(img) > opacity(pictures[best]) ? i : best, 0);
+    box.classList.add('manual');
+    pictures.forEach(img => img.classList.remove('on'));
+    pictures[(now + by + pictures.length) % pictures.length].classList.add('on');
+  };
+  if (pictures.length > 1) [['prev', -1, 'Previous picture', '\u2039'], ['next', 1, 'Next picture', '\u203A']].forEach(([side, by, label, mark]) => {
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.className = 'hero-arrow hero-' + side;
+    arrow.setAttribute('aria-label', label);
+    arrow.textContent = mark;
+    arrow.addEventListener('click', () => step(by));
+    hero.append(arrow);
+  });
   // the logo in the top bar appears once the big one has scrolled away
   new IntersectionObserver(([entry]) => $('.nav').classList.toggle('past-hero', !entry.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(logo);
   // the big logo turns slightly toward the mouse

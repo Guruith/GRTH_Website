@@ -225,3 +225,11 @@ figcaption { color: var(--sky); margin-top: .7rem; }
 
 .contact .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin: 2.5rem 0 0; }
 .socials a { font-weight: 700; text-underline-offset: .25em; }
+
+/* Arrows on the front picture: faint until you point at them */
+.hero-arrow { position: absolute; z-index: 2; top: 40%; width: 3rem; height: 4.5rem; border: 0; border-radius: .9rem; background: #061a3066; color: #fff; font: 400 2.75rem/1 var(--body); cursor: pointer; opacity: .3; transition: opacity .2s, background .2s; -webkit-tap-highlight-color: transparent; }
+.hero-arrow:hover, .hero-arrow:focus-visible, .hero-arrow:active { opacity: 1; background: #061a30cc; }
+.hero-prev { left: .75rem; }
+.hero-next { right: .75rem; }
+.hero-pictures.manual img { animation: none; opacity: 0; transition: opacity .5s; }
+.hero-pictures.manual img.on { opacity: 1; }
