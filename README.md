@@ -3,10 +3,11 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798380413-6e94). Compared with older copies, the online page had:
+(version 1798380450-ff51). Compared with older copies, the online page had:
 
 - a new Downloads section on the home page, with a disabled "coming soon" rig button
 - a `styles.css` fix for the logo squashing on phones
+- "Hire me!" on the front-page button
 
 ## Before using a local copy on the PC
 
