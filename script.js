@@ -15,7 +15,7 @@ const fallBack = img => {
 document.addEventListener('error', e => { if (e.target.dataset && e.target.dataset.yt) fallBack(e.target); }, true);
 // YouTube answers a missing big thumbnail with a tiny grey one
 document.addEventListener('load', e => { const i = e.target; if (i.dataset && i.dataset.yt && i.naturalWidth <= 120) fallBack(i); }, true);
-const chips = p => [p.youtube && 'Video', p.label, p.wip && 'Work in progress'].filter(Boolean)
+const chips = p => [p.label || (p.youtube && 'Video'), p.wip && 'Work in progress'].filter(Boolean)
   .map(t => `<span class="tag${t === 'Work in progress' ? ' wip' : ''}">${safe(t)}</span>`).join('');
 
 const card = (p, big = false) => `
