@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798384408-5070 and
+(version 1798381702-6e2d). The online page is now at version 1798384446-d374 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page

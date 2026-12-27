@@ -25,7 +25,7 @@ window.PROJECTS = [
     slug: "adventure-awaits",
     title: "Adventure Awaits",
     type: "Animation",
-    label: "3D animation",
+    label: "Animated trailer",
     cover: "images/video-adventure-awaits.svg",
     youtube: "2Gos__QDyss",
     text: "Co-directed and co-wrote this Hypixel SkyBlock short, plus rigging and layout."
@@ -52,7 +52,7 @@ window.PROJECTS = [
     slug: "battlefield",
     title: "Battlefield",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/battlefield-1.jpg",
     youtube: "v-Q3WzfFzk4",
     text: "Three heroes, one llama and far too many zombies. From the Wynncraft Mob Update trailer.",
@@ -68,7 +68,7 @@ window.PROJECTS = [
     slug: "minecraft-live-2022",
     title: "Minecraft Live 2022",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/video-minecraft-live-2022.svg",
     youtube: "jMe3tdyjouM",
     text: "The announcement trailer for Minecraft Live 2022."
@@ -140,7 +140,7 @@ window.PROJECTS = [
     slug: "wynncraft-trailer",
     title: "Wynncraft Trailer",
     type: "Animation",
-    label: "Trailer",
+    label: "Animated trailer",
     cover: "images/video-wynncraft-trailer.svg",
     youtube: "XhqASGo2MOE",
     text: "The official trailer for the Wynncraft server."
