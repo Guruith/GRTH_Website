@@ -18,8 +18,12 @@ document.addEventListener('load', e => { const i = e.target; if (i.dataset && i.
 const chips = p => [p.label, p.wip && 'Work in progress'].filter(Boolean)
   .map(t => `<span class="tag${t === 'Work in progress' ? ' wip' : ''}">${safe(t)}</span>`).join('');
 
+// A project with a link (a blog post) opens that address. The rest open their own project page.
+const goes = p => /^https?:\/\//.test(p.link || '')
+  ? `href="${safe(p.link)}" target="_blank" rel="noopener"`
+  : `href="project.html#${safe(p.slug)}"`;
 const card = (p, big = false) => `
-  <a class="card${big ? ' big' : ''}" href="project.html#${safe(p.slug)}">
+  <a class="card${big ? ' big' : ''}" ${goes(p)}>
     <div class="card-picture">
       ${picture(p, !big)}
       ${p.video ? '<span class="play"></span>' : ''}
@@ -84,8 +88,11 @@ if ($('#filters')) {
     if (e.target.closest('.feature') && (kind === 'touchstart' || Math.abs(e.deltaX) > Math.abs(e.deltaY))) wait(REST);
   }, { passive: true }));
 
-  const types = ['All', ...new Set(PROJECTS.map(p => p.type))];
-  const plural = { Scene: 'Scenes', Character: 'Characters', Model: 'Models', Rig: 'Rigs', 'Music video': 'Music videos' };
+  // tabs in this order; one with nothing in it stays hidden
+  const ORDER = ['Animation', 'Render', 'Model', 'Behind the Scenes'];
+  const used = [...new Set(PROJECTS.map(p => p.type))];
+  const types = ['All', ...ORDER.filter(t => used.includes(t)), ...used.filter(t => !ORDER.includes(t))];
+  const plural = { Render: 'Renders', Model: 'Models' };
   let type = 'All', everything = false;
 
   const draw = () => {

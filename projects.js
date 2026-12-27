@@ -7,7 +7,8 @@
 
   slug      short id for the page address: letters, numbers and dashes only
   title     the project name
-  type      Animation, Scene, Character, Model... A new type makes a new filter.
+  type      "Animation", "Render", "Model" or "Behind the Scenes". This is the tab it sits under.
+            A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
   label     what it is, shown on the card: "Music video", "Wallpaper render", "Program"...
@@ -16,6 +17,8 @@
             "Watch on YouTube" button. (YouTube can't play inside the online page.)
   video     optional, a file ("videos/reel.mp4") or a YouTube link.
             The card gets a play button and the video sits at the top of the page.
+  link      optional, a full web address (https://...), for a blog post. The card then opens
+            that address instead of a project page. Give it a cover and label: "Blog".
   text      the short description
   story     optional, a longer write-up: { heading, text } or { images: [[file, caption], ...] }
   gallery   optional, extra pictures: [file, caption]
@@ -170,7 +173,7 @@ window.PROJECTS = [
   {
     slug: "charge",
     title: "Charge",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/charge.jpg",
     text: "A whole wolf pack, mid-charge, coming straight for the camera.",
@@ -179,7 +182,7 @@ window.PROJECTS = [
   {
     slug: "archer",
     title: "The Archer",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/archer.jpg",
     focus: "50% 15%",
@@ -188,7 +191,7 @@ window.PROJECTS = [
   {
     slug: "iron-golem",
     title: "Clockwork Golem",
-    type: "Model",
+    type: "Behind the Scenes",
     label: "3D model",
     wip: true,
     cover: "images/golem-front.jpg",
@@ -205,7 +208,7 @@ window.PROJECTS = [
   {
     slug: "egg-thief",
     title: "The Egg Thief",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/egg-thief.jpg",
     text: "It was only one egg. The chickens disagree."
@@ -222,7 +225,7 @@ window.PROJECTS = [
   {
     slug: "spider",
     title: "Spider King",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/spider.jpg",
     text: "Half man, half spider, all trouble."
@@ -230,7 +233,7 @@ window.PROJECTS = [
   {
     slug: "night-fortress",
     title: "Night Fortress",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/night-fortress.jpg",
     text: "A fortress after dark, lit from the inside."
@@ -238,7 +241,7 @@ window.PROJECTS = [
   {
     slug: "warrior",
     title: "The Warrior",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/warrior.jpg",
     focus: "50% 10%",
@@ -247,7 +250,7 @@ window.PROJECTS = [
   {
     slug: "red",
     title: "Red",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/red.jpg",
     focus: "50% 10%",
@@ -256,7 +259,7 @@ window.PROJECTS = [
   {
     slug: "sheep",
     title: "Two Blue Sheep",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/sheep.jpg",
     text: "One is grazing. The other has just remembered something."
@@ -264,7 +267,7 @@ window.PROJECTS = [
   {
     slug: "gentleman",
     title: "The Gentleman",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/gentleman.jpg",
     focus: "50% 8%",
@@ -273,7 +276,7 @@ window.PROJECTS = [
   {
     slug: "mountain-cabin",
     title: "Mountain Cabin",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/mountain-cabin.jpg",
     text: "A small cabin with a very big view."
@@ -281,7 +284,7 @@ window.PROJECTS = [
   {
     slug: "pianist",
     title: "Late-Night Piano",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/pianist.jpg",
     focus: "50% 25%",
@@ -290,7 +293,7 @@ window.PROJECTS = [
   {
     slug: "llama",
     title: "Pack Llama",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/llama.jpg",
     focus: "50% 25%",
@@ -312,7 +315,7 @@ window.PROJECTS = [
   {
     slug: "zombie",
     title: "Zombie",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/zombie.jpg",
     focus: "50% 8%",
@@ -321,7 +324,7 @@ window.PROJECTS = [
   {
     slug: "forest-walk",
     title: "Forest Walk",
-    type: "Scene",
+    type: "Render",
     label: "Wallpaper render",
     cover: "images/forest-walk.jpg",
     text: "A grass block for a hat, and somewhere to be."
@@ -329,7 +332,7 @@ window.PROJECTS = [
   {
     slug: "villager",
     title: "The Villager",
-    type: "Character",
+    type: "Render",
     label: "Character render",
     cover: "images/villager.jpg",
     focus: "50% 12%",
