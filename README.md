@@ -3,7 +3,7 @@
 Plain HTML, CSS and JS. Open `index.html` to view it.
 
 This was copied from the online "Guruith Portfolio" page on Dec 27, 2026
-(version 1798381702-6e2d). The online page is now at version 1798385851-902f and
+(version 1798381702-6e2d). The online page is now at version 1798386113-2574 and
 matches this repo. Compared with older copies, the online page had:
 
 - a Downloads page (`downloads.html`) where each item has its own page
@@ -53,7 +53,7 @@ Changes made after the copy, both here and online:
   in the Discord band
 - the Hypixel H is painted out of the front-page Adventure Awaits picture
   (untouched copy: `images/adventure-awaits-original.jpg`)
-- a "Projects for" row under "Hi, I'm Preston", six names in two rows (names stand
+- a "Created for" row under "Hi, I'm Preston", seven names, big ones on top (four, then three) (names stand
   in for logos)
 - the Downloads section is tighter and marked with a download icon
 - the footer says "© 2026 Guruith"
@@ -69,6 +69,10 @@ Later changes on the same day, which replace anything above that disagrees:
   the top "Contact Me" button goes to the form on Home
 - the top bar is logo left, links centered, Discord right, and the Discord button is
   the site's bright blue
+
+Also: the top bar now keeps the logo at the left edge and everything else at the
+right edge, and there are two down arrows on Home (front picture, and under "Hi, I'm
+Preston!" down to Featured Projects). This replaces the "links centered" line above.
 
 ## Before using a local copy on the PC
 
