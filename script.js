@@ -92,7 +92,7 @@ if ($('#filters')) {
   const ORDER = ['Animation', 'Render', 'Behind the Scenes'];
   const used = [...new Set(PROJECTS.map(p => p.type))];
   const types = ['All', ...ORDER.filter(t => used.includes(t)), ...used.filter(t => !ORDER.includes(t))];
-  const plural = { Render: 'Renders & Models' };
+  const plural = { Animation: 'Animations', Render: 'Renders & Models' };
   let type = 'All', everything = false;
 
   const draw = () => {
