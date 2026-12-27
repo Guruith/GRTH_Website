@@ -89,7 +89,7 @@ if ($('#filters')) {
   }, { passive: true }));
 
   // tabs in this order; one with nothing in it stays hidden
-  const ORDER = ['Animation', 'Render', 'Behind the Scenes'];
+  const ORDER = ['Animation', 'Render', 'Rigs & Tech'];
   const used = [...new Set(PROJECTS.map(p => p.type))];
   const types = ['All', ...ORDER.filter(t => used.includes(t)), ...used.filter(t => !ORDER.includes(t))];
   const plural = { Animation: 'Animations', Render: 'Renders & Models' };

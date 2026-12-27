@@ -7,8 +7,8 @@
 
   slug      short id for the page address: letters, numbers and dashes only
   title     the project name
-  type      "Animation", "Render" or "Behind the Scenes". This is the tab it sits under.
-            "Render" shows as "Renders & Models": finished models you want to show off go there. Unfinished work is "Behind the Scenes".
+  type      "Animation", "Render" or "Rigs & Tech". This is the tab it sits under.
+            "Render" shows as "Renders & Models": finished models you want to show off go there. Unfinished work, rigs and tech go in "Rigs & Tech".
             A tab only shows when something is in it. A new word here makes a new tab.
   cover     the main picture
   focus     optional, which part of the picture the card shows, e.g. "50% 20%"
@@ -192,7 +192,7 @@ window.PROJECTS = [
   {
     slug: "iron-golem",
     title: "Clockwork Golem",
-    type: "Behind the Scenes",
+    type: "Rigs & Tech",
     label: "3D model",
     wip: true,
     cover: "images/golem-front.jpg",
