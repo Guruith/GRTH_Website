@@ -52,12 +52,14 @@ h3 { font-size: 1.75rem; }
 }
 .nav.solid { background: #061a30d9; backdrop-filter: blur(14px); }
 .nav nav a { white-space: nowrap; }
-.nav-logo { flex-shrink: 0; }
+.nav-logo { flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
 .nav-logo img { height: 4.5rem; width: auto; object-fit: contain; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
-.nav-logo:hover img { transform: rotate(-3deg) scale(1.05); }
+@media (hover: hover) { .nav-logo:hover img { transform: rotate(-3deg) scale(1.05); } } /* mouse only: a tap on a phone should not wiggle it */
 .nav nav { display: flex; align-items: center; gap: 1.8rem; }
-.nav nav a:not(.btn) { text-decoration: none; font-weight: 600; padding: .5rem 0; }
-.nav nav a:not(.btn):hover, .nav [aria-current] { color: var(--sky); }
+.nav nav a:not(.btn) { text-decoration: none; font-weight: 600; padding: .5rem 0; color: var(--sky); }
+.nav nav a:not(.btn):hover { color: #fff; }
+/* The tab you are on: bright white with a thin line in the logo blue */
+.nav nav a[aria-current] { color: #fff; text-decoration: underline 2px #2ea8ff; text-underline-offset: .45em; }
 
 /* On the home page the bar floats over the picture, and its logo waits until the big one has scrolled away */
 .home .nav { position: fixed; inset: 0 0 auto; }
@@ -65,7 +67,7 @@ h3 { font-size: 1.75rem; }
 .home .nav.past-hero .nav-logo { opacity: 1; transform: none; visibility: visible; }
 
 /* Opening */
-.hero { position: relative; height: 94vh; height: 94svh; min-height: 34rem; display: grid; align-items: end; justify-items: center; perspective: 1200px; }
+.hero { position: relative; overflow-x: clip; height: 94vh; height: 94svh; min-height: 34rem; display: grid; align-items: end; justify-items: center; perspective: 1200px; }
 .hero-pictures img { mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-image: linear-gradient(#000 45%, #0008 68%, transparent 96%); -webkit-mask-image: linear-gradient(#000 45%, #0008 68%, transparent 96%); }
 .hero-pictures, .hero-pictures img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-pictures img { object-fit: cover; object-position: 50% 0; opacity: 0; animation: scene 16s infinite; }
@@ -201,6 +203,14 @@ figcaption { color: var(--sky); margin-top: .7rem; }
   .contact { border-radius: 2rem 2rem 0 0; }
   .viewer-prev, .viewer-next { top: auto; bottom: 1.2rem; }
 }
+/* Small phones: tighten the top bar so "Hire me" stays on screen. Very narrow screens wrap it to a second line. */
+@media (max-width: 420px) {
+  .nav { flex-wrap: wrap; padding-inline: .6rem; gap: .4rem; }
+  .nav-logo img { height: 1.75rem; }
+  .nav nav { gap: .45rem; margin-left: auto; }
+  .btn-small { padding-inline: .55rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
