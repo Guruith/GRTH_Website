@@ -9,7 +9,8 @@ const card = (p, big = false) => `
       <img src="${safe(p.cover)}" alt="" loading="lazy"${p.focus ? ` style="object-position:${safe(p.focus)}"` : ''}>
       ${p.video ? '<span class="play"></span>' : ''}
     </div>
-    <div class="card-name">${safe(p.title)} <small>${safe(p.type)}</small></div>
+    <div class="card-name">${safe(p.title)}</div>
+    <p class="card-text">${safe(p.text)}</p>
   </a>`;
 
 // The top bar gets a dark backing once you start scrolling

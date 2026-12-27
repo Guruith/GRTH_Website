@@ -101,8 +101,8 @@ h3 { font-size: 1.75rem; }
   transform: translate(6px, -6px);
   box-shadow: -1px 1px 0 var(--blue), -2px 2px 0 var(--blue), -4px 4px 0 var(--blue), -6px 6px 0 var(--blue), -8px 8px 0 var(--blue-side), -10px 10px 0 var(--blue-side), -12px 12px 0 var(--blue-side);
 }
-.card-name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: .9rem; font-family: var(--title); font-size: 1.4rem; line-height: 1.2; }
-.card-name small { font: 500 1rem/1.2 var(--body); color: var(--sky); }
+.card-name { margin-top: .6rem; text-align: center; font-family: var(--title); font-size: 1.9rem; line-height: 1.15; }
+.card-text { margin: .2rem auto 0; max-width: 34ch; text-align: center; font: 500 1.1rem/1.4 var(--body); color: var(--sky); }
 .play { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 1.3rem; background: var(--face); box-shadow: -2px 2px 0 var(--blue), -4px 4px 0 var(--blue), -6px 6px 0 var(--blue-side); }
 .play::after { content: ""; position: absolute; inset: 0; margin: auto; width: 1.5rem; height: 1.7rem; translate: .15rem; background: var(--blue); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .more { text-align: center; margin-top: 3rem; }
