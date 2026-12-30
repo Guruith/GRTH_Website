@@ -950,3 +950,7 @@ body .card:hover .tag.play-tag::before, body .row:hover .tag.play-tag::before { 
   body .tag.play-tag::before { width: 1.9rem; height: 1.9rem; }
   body #grid > .card .card-picture .tags, body #grid > .card .facts { flex-wrap: nowrap; white-space: nowrap; }
 }
+
+/* Phones: the slider's side cards sit past the screen edge. Clip them here too, because clipping on
+   body alone lets a phone widen the whole page to fit them, which stretches the top bar. */
+main { overflow-x: clip; }
